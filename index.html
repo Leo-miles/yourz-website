@@ -768,7 +768,7 @@ var I18N = {
     chName:"姓名", chPhone:"电话", chWechat:"微信", chEmail:"邮箱", chTiming:"时机",
     auTitle:"操作日志（审计）", auHint:"最近 50 条操作记录，仅管理模式可见", auEmpty:"暂无操作记录",
     auAdd:"新增", auEdit:"修改", auDel:"删除", auRestore:"恢复", auForever:"永久删除", auImport:"导入备份", auCloud:"云端",
-    qtQuotes:"报价单", qtUpload:"上传报价单", qtChoose:"选择文件", qtSizeTip:"单个文件最大 50MB", qtSizeLimit:"文件超过 50MB，无法上传", qtUploaded:"上传成功", qtUploadFail:"上传失败", qtCloudNeed:"请先在备份页连接云端存储（Supabase）", qtNoQuotes:"暂无报价单", qtOpen:"打开",
+    qtQuotes:"报价单", qtUpload:"上传报价单", qtChoose:"选择文件", qtSizeTip:"单个文件无程序大小限制（受本机剩余存储空间限制）", qtLocalMissing:"本机文件不存在或已被浏览器清理", qtUploaded:"上传成功", qtUploadFail:"上传失败", qtCloudNeed:"请先在备份页连接并登录云端，或断开云端后使用本地上传", qtNoQuotes:"暂无报价单", qtOpen:"打开",
     qtAddLink:"添加网盘链接", qtLinkName:"名称", qtLinkUrl:"分享链接（网盘/文件均可，无大小限制）", qtLinkAdded:"链接已添加", qtLinkEmpty:"请填写名称和链接", qtLinkBad:"链接格式不正确", qtOpenLink:"打开链接"
   },
   en: {
@@ -855,7 +855,7 @@ var I18N = {
     chName:"Name", chPhone:"Phone", chWechat:"WeChat", chEmail:"Email", chTiming:"Timing",
     auTitle:"Audit Log", auHint:"Latest 50 actions, admin only", auEmpty:"No records yet",
     auAdd:"Added", auEdit:"Edited", auDel:"Deleted", auRestore:"Restored", auForever:"Permanently deleted", auImport:"Backup imported", auCloud:"Cloud",
-    qtQuotes:"Quotes", qtUpload:"Upload Quote", qtChoose:"Choose File", qtSizeTip:"Max 50MB per file", qtSizeLimit:"File exceeds 50MB", qtUploaded:"Uploaded", qtUploadFail:"Upload failed", qtCloudNeed:"Connect cloud storage first (Backup page)", qtNoQuotes:"No quotes yet", qtOpen:"Open",
+    qtQuotes:"Quotes", qtUpload:"Upload Quote", qtChoose:"Choose File", qtSizeTip:"No app-side per-file limit (subject to available browser storage)", qtLocalMissing:"Local file is missing or was cleared by the browser", qtUploaded:"Uploaded", qtUploadFail:"Upload failed", qtCloudNeed:"Connect and sign in to cloud on Backup, or disconnect cloud to upload locally", qtNoQuotes:"No quotes yet", qtOpen:"Open",
     qtAddLink:"Add Cloud Link", qtLinkName:"Name", qtLinkUrl:"Share link (cloud drive, no size limit)", qtLinkAdded:"Link added", qtLinkEmpty:"Enter name and link", qtLinkBad:"Invalid link", qtOpenLink:"Open Link"
   }
 };
@@ -869,22 +869,15 @@ var SELECTED = {};   // quote 勾选 {id:true}
 var CATS = [];       // 分类选项
 var QUOTE_NO = "";
 
-var DB_KEY = "fdb_data_v1";
+var DB_KEY = "fdb_data_v2";
+try{
+  localStorage.removeItem("fdb_data_v1");
+  localStorage.removeItem("fdb_last_backup");
+}catch(e){}
 var DEFAULT_DATA = {
   settings: { adminPwd: "YOURZ2026", company: "", address: "", phone: "" },
-  suppliers: [
-    { id:"s1", name:"示例供应商A（电子）", contact:"王经理", phone:"13900000001", main:"蓝牙耳机、TWS耳机", rating:"A", note:"合作稳定，打样快", city:"义乌", status:"active", revision:0, advantages:[], stocks:[], chats:[], contacts:[], quotes:[] },
-    { id:"s2", name:"示例供应商B（配件）", contact:"李工", phone:"13900000002", main:"数据线、充电器、充电宝", rating:"B", note:"价格有优势", city:"深圳", status:"active", revision:0, advantages:[], stocks:[], chats:[], contacts:[], quotes:[] },
-    { id:"s3", name:"示例供应商C（礼赠品）", contact:"陈姐", phone:"13900000003", main:"礼品类、小家电", rating:"C", note:"起订量较高", city:"广州", status:"active", revision:0, advantages:[], stocks:[], chats:[], contacts:[], quotes:[] }
-  ],
-  products: [
-    { id:"p1", name:"A6S E7S 蓝牙耳机（示例）", category:"蓝牙耳机", supplier:"示例供应商A（电子）", image:"", params:"蓝牙5.3；半入耳式；单次续航5小时，含仓24小时；Type-C充电；触控操作", price:12.8, note:"示例数据" },
-    { id:"p2", name:"透明air39 蓝牙耳机（示例）", category:"蓝牙耳机", supplier:"示例供应商A（电子）", image:"", params:"蓝牙5.3；透明外壳；ENC通话降噪；双设备连接", price:15.5, note:"示例数据" },
-    { id:"p3", name:"K36 TWS 无线耳机（示例）", category:"蓝牙耳机", supplier:"示例供应商A（电子）", image:"", params:"蓝牙5.3；单耳3.5g；续航6小时；IPX4防水", price:14.2, note:"示例数据" },
-    { id:"p4", name:"22.5W 快充充电宝 20000mAh（示例）", category:"充电宝", supplier:"示例供应商B（配件）", image:"", params:"20000mAh；22.5W双向快充；双USB+Type-C；LED数显", price:28.5, note:"示例数据" },
-    { id:"p5", name:"100W 快充编织数据线（示例）", category:"数据线", supplier:"示例供应商B（配件）", image:"", params:"100W；PD/QC协议；尼龙编织；1.2米", price:3.6, note:"示例数据" },
-    { id:"p6", name:"磁吸三合一无线充电器（示例）", category:"充电器", supplier:"示例供应商B（配件）", image:"", params:"手机+手表+耳机三合一；15W；折叠便携", price:22, note:"示例数据" }
-  ]
+  suppliers: [],
+  products: []
 };
 var DB = loadDB();
 
@@ -1206,7 +1199,7 @@ function updateAuthGate(){
   var gate=$("authGate");
   if(gate) gate.style.display = gated ? "block" : "none";
 }
-var CLOUD_SQL = "-- YOURZ Factory Database v3：团队登录 + 单文档版本控制\n-- 在 Supabase SQL Editor 执行全部语句；团队成员请在 Authentication > Users 中手动创建\ncreate table if not exists public.app_state (\n  id text primary key,\n  data jsonb not null,\n  revision bigint not null default 1,\n  updated_at timestamptz not null default now(),\n  updated_by text\n);\nalter table public.app_state enable row level security;\nrevoke all on public.app_state from anon;\ngrant select, insert, update, delete on public.app_state to authenticated;\ndrop policy if exists \"team read app_state\" on public.app_state;\ndrop policy if exists \"team insert app_state\" on public.app_state;\ndrop policy if exists \"team update app_state\" on public.app_state;\ndrop policy if exists \"team delete app_state\" on public.app_state;\ncreate policy \"team read app_state\" on public.app_state for select to authenticated using (true);\ncreate policy \"team insert app_state\" on public.app_state for insert to authenticated with check (true);\ncreate policy \"team update app_state\" on public.app_state for update to authenticated using (true) with check (true);\ncreate policy \"team delete app_state\" on public.app_state for delete to authenticated using (true);\n-- 封堵旧版匿名读写（若旧表不存在会自动跳过）\ndo $$\nbegin\n  if to_regclass('public.suppliers') is not null then\n    execute 'drop policy if exists \"anon all suppliers\" on public.suppliers';\n    execute 'revoke all on public.suppliers from anon';\n  end if;\n  if to_regclass('public.products') is not null then\n    execute 'drop policy if exists \"anon all products\" on public.products';\n    execute 'revoke all on public.products from anon';\n  end if;\nend $$;\n-- 报价单附件：私有存储桶 + 登录成员访问，打开时生成 1 小时临时链接\ninsert into storage.buckets (id, name, public) values ('quotes','quotes',false)\non conflict (id) do update set public = false;\ndrop policy if exists \"team read quotes\" on storage.objects;\ndrop policy if exists \"team insert quotes\" on storage.objects;\ndrop policy if exists \"team delete quotes\" on storage.objects;\ncreate policy \"team read quotes\" on storage.objects for select to authenticated using (bucket_id = 'quotes');\ncreate policy \"team insert quotes\" on storage.objects for insert to authenticated with check (bucket_id = 'quotes');\ncreate policy \"team delete quotes\" on storage.objects for delete to authenticated using (bucket_id = 'quotes');";
+var CLOUD_SQL = "-- YOURZ Factory Database v3：团队登录 + 单文档版本控制\n-- 在 Supabase SQL Editor 执行全部语句；团队成员请在 Authentication > Users 中手动创建\ncreate table if not exists public.app_state (\n  id text primary key,\n  data jsonb not null,\n  revision bigint not null default 1,\n  updated_at timestamptz not null default now(),\n  updated_by text\n);\nalter table public.app_state enable row level security;\nrevoke all on public.app_state from anon;\ngrant select, insert, update, delete on public.app_state to authenticated;\ndrop policy if exists \"team read app_state\" on public.app_state;\ndrop policy if exists \"team insert app_state\" on public.app_state;\ndrop policy if exists \"team update app_state\" on public.app_state;\ndrop policy if exists \"team delete app_state\" on public.app_state;\ncreate policy \"team read app_state\" on public.app_state for select to authenticated using (true);\ncreate policy \"team insert app_state\" on public.app_state for insert to authenticated with check (true);\ncreate policy \"team update app_state\" on public.app_state for update to authenticated using (true) with check (true);\ncreate policy \"team delete app_state\" on public.app_state for delete to authenticated using (true);\n-- 封堵旧版匿名读写（若旧表不存在会自动跳过）\ndo $$\nbegin\n  if to_regclass('public.suppliers') is not null then\n    execute 'drop policy if exists \"anon all suppliers\" on public.suppliers';\n    execute 'revoke all on public.suppliers from anon';\n  end if;\n  if to_regclass('public.products') is not null then\n    execute 'drop policy if exists \"anon all products\" on public.products';\n    execute 'revoke all on public.products from anon';\n  end if;\nend $$;\n-- 报价单附件：私有存储桶 + 登录成员访问，打开时生成 1 小时临时链接\ninsert into storage.buckets (id, name, public, file_size_limit) values ('quotes','quotes',false,null)\non conflict (id) do update set public = false, file_size_limit = null;\ndrop policy if exists \"team read quotes\" on storage.objects;\ndrop policy if exists \"team insert quotes\" on storage.objects;\ndrop policy if exists \"team delete quotes\" on storage.objects;\ncreate policy \"team read quotes\" on storage.objects for select to authenticated using (bucket_id = 'quotes');\ncreate policy \"team insert quotes\" on storage.objects for insert to authenticated with check (bucket_id = 'quotes');\ncreate policy \"team delete quotes\" on storage.objects for delete to authenticated using (bucket_id = 'quotes');";
 function setCloudStatus(status, detail){
   CLOUD_STATUS = status;
   CLOUD_DETAIL = detail || "";
@@ -1455,7 +1448,7 @@ function spDetailInnerHTML(s){
     '<div class="child-sec"><h4>'+esc(T.qtQuotes)+' ('+((s.quotes||[]).length)+') '+
       (editable?'<button class="btn ghost sm" onclick="pickQuote(\''+s.id+'\')">'+esc(T.qtUpload)+'</button><button class="btn ghost sm" onclick="toggleQuoteLink(\''+s.id+'\')">'+esc(T.qtAddLink)+'</button>':'')+'</h4>'+
       '<div class="child-items">'+((s.quotes||[]).map(function(q){
-        var link = q.path
+        var link = (q.path || q.localKey)
           ? '<a href="#" onclick="openQuote(event,\''+s.id+'\',\''+q.id+'\')"><b>'+esc(q.name)+'</b> <small style="color:var(--accent)">'+esc(T.qtOpen)+'</small></a>'
           : '<a href="'+esc(q.url)+'" target="_blank" rel="noopener"><b>'+esc(q.name)+'</b>'+(q.link?' <small style="color:var(--accent)">'+esc(T.qtOpenLink)+'</small>':'')+'</a>';
         return '<div class="child-item"><div class="txt">'+link+
@@ -1611,36 +1604,109 @@ function fmtSize(n){
   n=Number(n)||0;
   if(n<1024) return n+"B";
   if(n<1048576) return (n/1024).toFixed(1)+"KB";
-  return (n/1048576).toFixed(1)+"MB";
+  if(n<1073741824) return (n/1048576).toFixed(1)+"MB";
+  return (n/1073741824).toFixed(2)+"GB";
+}
+var FILES_DB="yourz_files_v1", FILES_STORE="files";
+function openFilesDB(){
+  return new Promise(function(resolve,reject){
+    if(!window.indexedDB){ reject(new Error("IndexedDB unavailable")); return; }
+    var req=indexedDB.open(FILES_DB,1);
+    req.onupgradeneeded=function(){
+      var db=req.result;
+      if(!db.objectStoreNames.contains(FILES_STORE)) db.createObjectStore(FILES_STORE,{keyPath:"key"});
+    };
+    req.onsuccess=function(){ resolve(req.result); };
+    req.onerror=function(){ reject(req.error||new Error("IndexedDB open failed")); };
+  });
+}
+function idbPutFile(key,file){
+  return openFilesDB().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction(FILES_STORE,"readwrite");
+      tx.objectStore(FILES_STORE).put({key:key,blob:file,name:file.name,type:file.type||"",size:file.size,at:Date.now()});
+      tx.oncomplete=function(){ db.close(); resolve(); };
+      tx.onerror=function(){ db.close(); reject(tx.error||new Error("IndexedDB write failed")); };
+      tx.onabort=function(){ db.close(); reject(tx.error||new Error("IndexedDB write aborted")); };
+    });
+  });
+}
+function idbGetFile(key){
+  return openFilesDB().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction(FILES_STORE,"readonly");
+      var req=tx.objectStore(FILES_STORE).get(key);
+      req.onsuccess=function(){ var rec=req.result; resolve(rec?rec.blob:null); };
+      req.onerror=function(){ reject(req.error||new Error("IndexedDB read failed")); };
+      tx.oncomplete=function(){ db.close(); };
+      tx.onerror=function(){ db.close(); reject(tx.error||new Error("IndexedDB transaction failed")); };
+    });
+  });
+}
+function idbDelFile(key){
+  return openFilesDB().then(function(db){
+    return new Promise(function(resolve,reject){
+      var tx=db.transaction(FILES_STORE,"readwrite");
+      tx.objectStore(FILES_STORE).delete(key);
+      tx.oncomplete=function(){ db.close(); resolve(); };
+      tx.onerror=function(){ db.close(); reject(tx.error||new Error("IndexedDB delete failed")); };
+    });
+  });
 }
 function pickQuote(spId){
   if(!requireAdmin()) return;
   var inp=document.getElementById("qtFile_"+spId);
   if(inp) inp.click();
 }
-function uploadQuote(spId, inp){
-  if(!requireAdmin()) return;
+async function uploadQuote(spId, inp){
+  if(!requireAdmin()){ inp.value=""; return; }
   var f=inp.files[0]; if(!f) return;
-  if(f.size>50*1024*1024){ toast(T.qtSizeLimit,false); inp.value=""; return; }
-  if(!CLOUD || !CLOUD_SESSION){ toast(T.qtCloudNeed,false); inp.value=""; return; }
-  var safeName=f.name.replace(/[\\\/:#?%\s]/g,"_");
-  var path=spId+"-"+Date.now()+"-"+safeName;
-  CLOUD.client.storage.from("quotes").upload(path, f, {upsert:false}).then(function(res){
-    if(res.error){ toast(T.qtUploadFail+": "+res.error.message,false); return; }
+  if(CLOUD && !CLOUD_SESSION){ toast(T.qtCloudNeed,false); inp.value=""; return; }
+  var at=new Date().toISOString().slice(0,16).replace("T"," ");
+  try{
+    var q;
+    if(CLOUD && CLOUD_SESSION){
+      var safeName=f.name.replace(/[\\\/:#?%\s]/g,"_");
+      var path=spId+"-"+Date.now()+"-"+safeName;
+      var res=await CLOUD.client.storage.from("quotes").upload(path, f, {upsert:false});
+      if(res.error) throw new Error(res.error.message);
+      q={ id:uid(), name:f.name, bucket:"quotes", path:path, size:f.size, at:at };
+    } else {
+      var localKey=spId+"-"+Date.now()+"-"+uid();
+      await idbPutFile(localKey,f);
+      q={ id:uid(), name:f.name, storage:"local", localKey:localKey, size:f.size, type:f.type||"", at:at };
+    }
     var s=DB.suppliers.find(function(x){return x.id===spId;}); if(!s) return;
     if(!Array.isArray(s.quotes)) s.quotes=[];
-    s.quotes.push({ id:uid(), name:f.name, bucket:"quotes", path:path, size:f.size, at:new Date().toISOString().slice(0,16).replace("T"," ") });
+    s.quotes.push(q);
     s.revision=(Number(s.revision)||0)+1;
     logAudit(T.auAdd, s.name+" · "+T.qtQuotes+" "+f.name);
     saveDB(); renderAll(); toast(T.qtUploaded,true);
-  }).catch(function(e){
-    toast(T.qtUploadFail+": "+e.message,false);
-  });
+  }catch(e){
+    toast(T.qtUploadFail+": "+(e.message||e),false);
+  }finally{
+    inp.value="";
+  }
 }
 async function openQuote(ev, spId, qid){
   if(ev) ev.preventDefault();
   var s=DB.suppliers.find(function(x){return x.id===spId;}); if(!s) return;
   var q=(s.quotes||[]).find(function(x){return x.id===qid;}); if(!q) return;
+  if(q.localKey || q.storage==="local"){
+    var win=window.open("about:blank","_blank");
+    try{
+      var blob=await idbGetFile(q.localKey||q.id);
+      if(!blob) throw new Error(T.qtLocalMissing);
+      var url=URL.createObjectURL(blob);
+      if(win){ win.opener=null; win.location.href=url; }
+      else { window.open(url,"_blank","noopener"); }
+      setTimeout(function(){ URL.revokeObjectURL(url); },300000);
+    }catch(e){
+      if(win) win.close();
+      toast(T.qtUploadFail+": "+(e.message||e),false);
+    }
+    return;
+  }
   if(!q.path){ if(q.url) window.open(q.url,"_blank","noopener"); return; }
   if(!CLOUD || !CLOUD_SESSION){ toast(T.caNoAuth,false); return; }
   try{
@@ -1654,7 +1720,9 @@ async function delQuote(spId, qid){
   if(!confirm(T.confirmDelete)) return;
   var s=DB.suppliers.find(function(x){return x.id===spId;}); if(!s) return;
   var q=(s.quotes||[]).find(function(x){return x.id===qid;});
-  if(q && q.path && CLOUD && CLOUD_SESSION){
+  if(q && q.localKey){
+    try{ await idbDelFile(q.localKey); }catch(e){}
+  }else if(q && q.path && CLOUD && CLOUD_SESSION){
     try{ await CLOUD.client.storage.from(q.bucket||"quotes").remove([q.path]); }catch(e){}
   }
   s.quotes=(s.quotes||[]).filter(function(x){return x.id!==qid;});
