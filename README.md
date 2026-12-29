@@ -1,3 +1,17 @@
-# YOURZ decommissioning
+# YOURZ Factory Database
 
-The owner requested removal of the entire YOURZ project. Application source and deployment workflows have been removed from main. The removal workflow uses existing credentials to delete only the YOURZ Pages project, D1 database, R2 bucket, and exact website DNS pointer. Check its run results for completion; source removal alone does not prove infrastructure deletion.
+YOURZ 团队内部使用的工厂与产品资料库。单文件静态应用，通过 GitHub Pages 发布到 `https://yourz.top/`。
+
+## 使用说明
+
+- **本地模式（默认）**：无需后端，数据保存在当前浏览器。右上角「管理模式」用于防止误操作，并定期在「备份」页导出 JSON 备份。
+- **云端团队模式（可选）**：在「备份」页填入 Supabase 项目 URL 与 anon public key，执行页面提供的 v3 SQL，然后在 Supabase Authentication 中手动创建团队成员账号。成员通过邮箱和密码登录后共享同一份资料。
+- **权限**：新版使用 `app_state` 单文档表 + Supabase Auth + RLS，只有已登录的 `authenticated` 用户可读写；匿名用户无权限。报价单附件使用私有 `quotes` 存储桶，通过 1 小时临时链接访问。
+- **数据安全**：云端写入带版本号。多设备同时编辑时不会静默覆盖，出现冲突会保留本机修改并提示到「备份」页选择拉取云端或上传本机。
+- **状态显示**：顶部状态栏只在真实请求成功后显示「云端已同步」，并区分本地、登录、离线、待同步和冲突状态。
+
+## 开发
+
+站点只有一个 `index.html`，无需构建。修改后提交到 `main` 分支即可由 GitHub Pages 发布。
+
+云端配置与 SQL 模板在页面的「备份 → 云端共享」中可直接复制。

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
 <title>Factory Database / 工厂资料库</title>
 <script src="https://fastly.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A0F1E'/%3E%3Cpath d='M14 20h36v6H14zm0 12h22v6H14zm0 12h30v6H14z' fill='%2338BDF8'/%3E%3Ccircle cx='46' cy='50' r='5' fill='%23F59E0B'/%3E%3C/svg%3E">
@@ -216,6 +217,41 @@ details.sp-more .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;m
 footer{border-top:1px solid var(--border);color:var(--muted);font-size:12px;padding:16px 20px;text-align:center}
 footer .warn{color:var(--accent2)}
 
+/* status banner */
+.status-banner{background:var(--surface2);border-bottom:1px solid var(--border);font-size:13px}
+.status-banner.online{background:rgba(52,211,153,.07);border-bottom-color:rgba(52,211,153,.22)}
+.status-banner.warn{background:rgba(245,158,11,.09);border-bottom-color:rgba(245,158,11,.28)}
+.status-banner.error{background:rgba(248,113,113,.09);border-bottom-color:rgba(248,113,113,.32)}
+.status-banner.info{background:rgba(56,189,248,.08);border-bottom-color:rgba(56,189,248,.25)}
+.status-inner{max-width:1280px;margin:0 auto;padding:9px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex-shrink:0;box-shadow:0 0 0 3px rgba(56,189,248,.12)}
+.status-banner.online .status-dot{background:var(--success);box-shadow:0 0 0 3px rgba(52,211,153,.12)}
+.status-banner.warn .status-dot{background:var(--accent2);box-shadow:0 0 0 3px rgba(245,158,11,.12)}
+.status-banner.error .status-dot{background:var(--danger);box-shadow:0 0 0 3px rgba(248,113,113,.12)}
+.status-text{flex:1;min-width:240px;line-height:1.45}
+.status-text b{font-weight:700;margin-right:8px}
+.status-text span{color:var(--muted)}
+.status-actions{display:flex;gap:6px;flex-wrap:wrap}
+.auth-gate{display:none;max-width:520px;margin:54px auto;text-align:center}
+.auth-gate h2{font-size:20px;margin-bottom:8px}
+.auth-gate p{color:var(--muted);font-size:13px;line-height:1.8;margin-bottom:18px}
+body.gated .view{display:none!important}
+body.gated .auth-gate{display:block}
+.cloud-account{display:none;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;margin-bottom:12px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;font-size:12px;color:var(--muted)}
+.cloud-account b{color:var(--text)}
+.sp-cards{display:none}
+.sp-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px}
+.sp-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.sp-card .name{font-weight:700;font-size:15px}
+.sp-card .sub{color:var(--muted);font-size:12px;margin-top:2px}
+.sp-card-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0;padding:10px 0;border-top:1px solid rgba(30,42,68,.6);border-bottom:1px solid rgba(30,42,68,.6)}
+.sp-card-grid>div{min-width:0}
+.sp-card-grid span{display:block;color:var(--muted);font-size:11px;margin-bottom:2px}
+.sp-card-grid b{display:block;font-size:13px;font-weight:600;white-space:normal;word-break:break-word}
+.sp-card-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sp-card .sp-detail{padding:12px 0 0}
+.sp-card .sp-kv{grid-template-columns:1fr 1fr}
+
 /* print */
 @media print{
   header,nav,.toolbar,.quote-toolbar,.header-actions,footer,.edit-toggle,#toast{display:none!important}
@@ -228,20 +264,62 @@ footer .warn{color:var(--accent2)}
   .view.active{display:block!important}
 }
 
+.quote-layout>*{min-width:0}
 @media (max-width:960px){
   .stat-grid{grid-template-columns:repeat(2,1fr)}
-  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .prod-grid{grid-template-columns:repeat(3,1fr)}
   .quote-layout{grid-template-columns:1fr}
   .backup-grid{grid-template-columns:1fr}
   .modal .form-grid{grid-template-columns:1fr}
 }
+@media (max-width:760px){
+  .header-inner{padding:10px 14px;gap:8px 10px}
+  .brand{flex:1;min-width:0}
+  .brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .header-actions{gap:6px}
+  nav{order:3;flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;gap:2px;padding-bottom:2px;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{flex:0 0 auto;padding:7px 12px;font-size:13px}
+  .header-actions .tag{display:none!important}
+  .status-inner{padding:9px 14px;gap:8px}
+  .status-text{min-width:0;flex:1 1 100%}
+  .status-actions{width:100%}
+  .status-actions .btn{flex:1;text-align:center}
+  .table-wrap{display:none}
+  .sp-cards{display:block}
+  .prod-grid{grid-template-columns:repeat(2,1fr)}
+  .quote-paper{padding:18px 12px;overflow-x:visible}
+  .quote-paper table{min-width:0;font-size:11px;table-layout:fixed}
+  .quote-paper th,.quote-paper td{padding:6px 4px;word-break:break-word}
+  .quote-paper th:nth-child(1),.quote-paper td:nth-child(1){width:26px}
+  .quote-paper th:nth-child(4),.quote-paper td:nth-child(4){width:62px;white-space:nowrap}
+  .quote-paper th:nth-child(3),.quote-paper td:nth-child(3),
+  .quote-paper th:nth-child(5),.quote-paper td:nth-child(5){display:none}
+  .quote-prod{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center}
+  .quote-prod .info{min-width:0}
+  .quote-prod .pr{grid-column:2 / 4;text-align:right;padding-top:2px}
+  .form-grid[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+}
 @media (max-width:520px){
   .stat-grid{grid-template-columns:1fr 1fr;gap:10px}
   .prod-grid{grid-template-columns:1fr}
-  .header-inner{padding:10px 14px}
-  main{padding:18px 14px 50px}
+  .header-inner{padding:10px 12px}
+  main{padding:18px 12px 50px}
   .page-head h1{font-size:19px}
-  nav button{padding:7px 10px;font-size:13px}
+  .brand-mark{height:18px}
+  .brand{font-size:14px}
+  .brand small{font-size:9px;letter-spacing:.4px}
+  .lang-btn,.edit-toggle{padding:6px 9px;font-size:12px}
+  .sp-card-grid{grid-template-columns:1fr 1fr}
+  .sp-card .sp-kv{grid-template-columns:1fr}
+  .modal-mask{padding:18px 10px}
+  .modal{padding:18px 14px}
+  .quote-prod-list{max-height:none}
+}
+@media print{
+  .quote-paper th:nth-child(3),.quote-paper td:nth-child(3),
+  .quote-paper th:nth-child(5),.quote-paper td:nth-child(5){display:table-cell!important}
+  .quote-paper table{min-width:0!important;table-layout:auto}
 }
 </style>
 </head>
@@ -280,7 +358,22 @@ footer .warn{color:var(--accent2)}
   </div>
 </header>
 
+<div class="status-banner" id="statusBanner" role="status" aria-live="polite">
+  <div class="status-inner">
+    <span class="status-dot" id="statusDot"></span>
+    <div class="status-text"><b id="statusTitle"></b><span id="statusDetail"></span></div>
+    <div class="status-actions" id="statusActions"></div>
+  </div>
+</div>
+
 <main>
+  <div class="auth-gate" id="authGate">
+    <div class="card">
+      <h2 data-i18n="gateTitle">需要登录云端团队账号</h2>
+      <p data-i18n="gateDesc">此设备保留了云端资料缓存。为保护供应商和报价信息，请登录后继续查看。</p>
+      <button class="btn" id="gateLogin" data-i18n="caTitle">登录云端团队账号</button>
+    </div>
+  </div>
   <!-- ===== 视图：总览 ===== -->
   <section class="view active" id="view-overview">
     <div class="page-head">
@@ -328,6 +421,7 @@ footer .warn{color:var(--accent2)}
           <tbody id="spTbody"></tbody>
         </table>
       </div>
+      <div class="sp-cards" id="spCards"></div>
       <div class="empty-state" id="spEmpty" style="display:none"><div class="big">∅</div><p data-i18n="noData">暂无数据</p></div>
     </div>
   </section>
@@ -420,24 +514,31 @@ footer .warn{color:var(--accent2)}
     </div>
     <div class="card" style="margin-top:16px;border-color:rgba(56,189,248,.35)">
       <h3><span style="color:var(--accent)">⬡</span> <span data-i18n="cloudTitle">云端共享（Supabase）</span> <span id="cloudStatus" class="tag" style="margin-left:8px">本地模式</span></h3>
-      <div class="bi-desc" id="cloudDesc" data-i18n="cloudDesc" style="color:var(--muted);font-size:13px;margin-bottom:12px">配置后，数据将保存到云端数据库，任何电脑（含国外）打开本网站都能看到同一份数据。</div>
+      <div class="bi-desc" id="cloudDesc" data-i18n="cloudDesc" style="color:var(--muted);font-size:13px;margin-bottom:12px">配置团队账号后，数据保存到云端数据库；只有已登录成员可以读取和修改。</div>
+      <div class="cloud-account" id="cloudAccount"></div>
       <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:720px">
         <div><label data-i18n="cloudUrl">Supabase 项目 URL</label><input id="cloudUrl" placeholder="https://xxxx.supabase.co"></div>
         <div><label data-i18n="cloudKey">anon public key</label><input id="cloudKey" placeholder="eyJhbGciOi…"></div>
       </div>
-      <div class="form-actions" style="display:flex;gap:8px;margin-top:14px">
-        <button class="btn" id="cloudSave" data-i18n="cloudConnect">保存并连接云端</button>
+      <div class="form-actions" style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn" id="cloudSave" data-i18n="cloudSave">保存配置</button>
         <button class="btn ghost" id="cloudTest" data-i18n="cloudTest">测试连接</button>
-        <button class="btn ghost" id="cloudReset" data-i18n="cloudReset">断开云端（回到本地）</button>
+        <button class="btn ghost" id="cloudReset" data-i18n="cloudReset">清除云端配置</button>
+      </div>
+      <div class="form-actions" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+        <button class="btn ghost" id="cloudLogin" data-i18n="caTitle">登录云端团队账号</button>
+        <button class="btn ghost" id="cloudRefresh" data-i18n="cloudRefresh">拉取云端数据</button>
+        <button class="btn ghost" id="cloudPush" data-i18n="cloudPush">上传本机数据到云端</button>
+        <button class="btn ghost" id="cloudSignOut" data-i18n="caSignOut">退出云端登录</button>
       </div>
       <div style="margin-top:14px;font-size:12px;color:var(--muted);line-height:1.8" id="cloudHelp"></div>
     </div>
     <div class="card" style="margin-top:16px">
       <h3><span data-i18n="bkHowTitle">备份与共享说明</span></h3>
       <ul style="color:var(--muted);font-size:13px;line-height:1.9;padding-left:18px" id="bkHowList">
-        <li data-i18n="bkHow1">本网站数据保存在当前浏览器的本地存储中，不同电脑之间不会自动同步。</li>
-        <li data-i18n="bkHow2">团队共享方式：在 A 电脑导出备份文件，发给同事，在 B 电脑导入即可看到同一份资料。</li>
-        <li data-i18n="bkHow3">管理模式（右上角按钮）输入密码后可新增/编辑供应商与产品；浏览模式仅查看。</li>
+        <li data-i18n="bkHow1">云端模式需登录团队账号，资料由成员共享；本地模式只保存在这台电脑的浏览器里。</li>
+        <li data-i18n="bkHow2">顶部状态栏会实时显示连接状态。出现离线或待同步提示时，请先导出备份，不要直接换设备继续录入。</li>
+        <li data-i18n="bkHow3">云端模式使用邮箱和密码登录；本地模式使用本机管理密码。所有修改都会写入操作日志。</li>
       </ul>
     </div>
     <div class="card" style="margin-top:16px">
@@ -547,11 +648,28 @@ footer .warn{color:var(--accent2)}
     <h3 data-i18n="amTitle">管理模式</h3>
     <div class="form-grid">
       <div class="full"><label data-i18n="amPwd">管理密码</label><input id="amPwd" type="password"></div>
-      <div class="full" id="amHint" style="display:none;color:var(--danger);font-size:12px" data-i18n="amHint">密码不正确，默认密码 YOURZ2026</div>
+      <div class="full" id="amHint" style="display:none;color:var(--danger);font-size:12px" data-i18n="amHint">密码不正确，请重试</div>
     </div>
     <div class="form-actions">
       <button class="btn ghost" id="amCancel" data-i18n="cancel">取消</button>
       <button class="btn" id="amEnter" data-i18n="amEnter">进入管理模式</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 模态：云端团队账号登录 ===== -->
+<div class="modal-mask" id="modalCloudAuth">
+  <div class="modal" style="max-width:430px">
+    <h3 data-i18n="caTitle">登录云端团队账号</h3>
+    <p style="color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:14px" data-i18n="caDesc">请使用管理员在 Supabase 中创建的团队成员邮箱和密码。登录后才能读取和修改云端资料。</p>
+    <div class="form-grid">
+      <div class="full"><label data-i18n="caEmail">邮箱</label><input id="caEmail" type="email" autocomplete="username" placeholder="name@company.com"></div>
+      <div class="full"><label data-i18n="caPwd">密码</label><input id="caPwd" type="password" autocomplete="current-password"></div>
+    </div>
+    <div id="caHint" style="display:none;color:var(--danger);font-size:12px;margin-top:10px"></div>
+    <div class="form-actions">
+      <button class="btn ghost" id="caCancel" data-i18n="cancel">取消</button>
+      <button class="btn" id="caEnter" data-i18n="caEnter">登录</button>
     </div>
   </div>
 </div>
@@ -576,7 +694,7 @@ var I18N = {
     spTitle:"供应商库", spSub:"管理合作的工厂与供应商，包括联系方式、主营产品与评价。",
     pdTitle:"产品资料", pdSub:"每款产品的图片、参数与价格，可搜索、按分类筛选。",
     qtTitle:"生成报价单", qtSub:"勾选产品，生成报价单并打印/导出。价格统一人民币报价。",
-    bkTitle:"数据备份", bkSub:"资料保存在本地浏览器。请定期导出备份，换设备时导入恢复。",
+    bkTitle:"数据备份", bkSub:"建议定期导出备份；云端模式登录后可在不同设备间共享同一份资料。",
     searchSuppliers:"搜索供应商名称、联系人、主营产品…", searchProducts:"搜索产品名称、参数、供应商…",
     allCats:"全部分类", clearFilter:"清除筛选", noData:"暂无数据", noProducts:"暂无产品",
     fName:"供应商名称 / 产品名称", fContact:"联系人", fPhone:"联系方式", fMain:"主营产品", fRating:"评价", fRatingNone:"待评估", fNote:"备注",
@@ -586,8 +704,9 @@ var I18N = {
     delete:"删除", edit:"编辑", save:"保存", cancel:"取消", confirmDelete:"确认删除这项数据？",
     saved:"已保存", deleted:"已删除", added:"已新增",
     needAdmin:"需要先进入管理模式才能编辑",
-    amTitle:"管理模式", amPwd:"管理密码", amEnter:"进入管理模式", amHint:"密码不正确，默认密码 YOURZ2026",
+    amTitle:"管理模式", amPwd:"管理密码", amEnter:"进入管理模式", amHint:"密码不正确，请重试",
     amExited:"已退出管理模式", amEntered:"已进入管理模式",
+    amLocalHint:"本地模式：密码仅用于防止误操作，无法替代服务器权限控制",
     qtFilter:"筛选产品", qtClear:"清空已选", qtPrint:"打印 / 保存 PDF", qtExport:"导出 CSV",
     quoteEmpty:"左侧勾选产品后，报价单会显示在这里", quoteTitle:"产品报价单", quoteNo:"报价单号", quoteDate:"日期",
     quoteCompany:"义乌市优兹电子科技有限公司", quoteAddr:"地址：义乌市国际商贸城二区38号门3楼四街17581", quoteTel:"电话：18659963455",
@@ -597,22 +716,44 @@ var I18N = {
     bkExportTitle:"导出全部备份", bkExportDesc:"下载一个 JSON 备份文件，包含所有供应商与产品数据。建议每周导出一次。", bkExport:"导出备份文件",
     bkImportTitle:"导入备份", bkImportDesc:"选择之前导出的 JSON 文件，恢复数据到本浏览器（将覆盖当前数据）。", bkImport:"选择文件导入",
     bkExcelTitle:"导出 Excel(CSV)", bkExcelDesc:"把产品资料导出为 CSV 表格，可用 Excel 打开，方便整理与分享。", bkExcel:"导出产品 CSV",
-    bkHowTitle:"备份与共享说明", bkHow1:"本网站数据保存在当前浏览器的本地存储中，不同电脑之间不会自动同步。",
-    bkHow2:"团队共享方式：在 A 电脑导出备份文件，发给同事，在 B 电脑导入即可看到同一份资料。",
-    bkHow3:"管理模式（右上角按钮）输入密码后可新增/编辑供应商与产品；浏览模式仅查看。",
+    bkHowTitle:"备份与共享说明", bkHow1:"云端模式需登录团队账号，资料由成员共享；本地模式只保存在这台电脑的浏览器里。",
+    bkHow2:"顶部状态栏会实时显示连接状态。出现离线或待同步提示时，请先导出备份，不要直接换设备继续录入。",
+    bkHow3:"云端模式使用邮箱和密码登录；本地模式使用本机管理密码。所有修改都会写入操作日志。",
     bkExported:"备份已导出", bkImported:"备份导入成功", bkImportErr:"备份文件无效，导入失败",
     csvExported:"CSV 已导出", lastBackup:"从未备份",
     imgUpload:"本地上传", imgUse:"使用链接", imgPh:"未添加图片", imgTip:"建议上传小于 200KB 的图片；本地图片会存入本浏览器数据中。",
-    cloudTitle:"云端共享（Supabase）", cloudDesc:"配置后，数据将保存到云端数据库，任何电脑（含国外）打开本网站都能看到同一份数据。",
+    cloudTitle:"云端共享（Supabase）", cloudDesc:"配置团队账号后，数据保存到云端数据库；只有已登录成员可以读取和修改。",
     cloudUrl:"Supabase 项目 URL", cloudKey:"anon public key",
-    cloudConnect:"保存并连接云端", cloudTest:"测试连接", cloudReset:"断开云端（回到本地）",
-    cloudStatusOn:"云端已连接", cloudStatusOff:"本地模式",
-    cloudSqlTitle:"首次使用：先在 Supabase SQL Editor 执行下面建表语句（一次即可）", cloudSqlCopy:"复制 SQL", cloudSqlCopied:"SQL 已复制",
-    cloudNote:"提示：anon key 只用于前端连接；请勿把 service_role key 填入。连接后会自动把当前本地数据同步到云端。",
+    cloudSave:"保存配置", cloudTest:"测试连接", cloudReset:"清除云端配置", cloudRefresh:"拉取云端数据", cloudPush:"上传本机数据到云端",
+    cloudStatusOn:"云端已同步", cloudStatusLocal:"本地模式", cloudStatusConnecting:"连接中…", cloudStatusOffline:"云端离线", cloudStatusAuth:"待登录", cloudStatusEmpty:"云端未初始化", cloudStatusDirty:"待同步", cloudStatusConflict:"同步冲突",
+    cloudSqlTitle:"新项目首次使用：在 Supabase SQL Editor 执行以下全部 SQL（团队成员账号请在 Authentication 中手动创建）", cloudSqlCopy:"复制 SQL", cloudSqlCopied:"SQL 已复制",
+    cloudNote:"提示：anon key 可以放在前端，但必须配合下方 SQL 的登录权限策略；绝不能把 service_role key 填到这里。云端不会自动上传本机数据，首次使用请登录后点击「上传本机数据到云端」。",
     cloudNeed:"请先填写项目 URL 和 anon key", cloudConnecting:"正在连接…",
-    cloudTestOk:"连接成功，云端数据可读写", cloudTestFail:"连接失败",
-    cloudConnected:"已连接云端，数据已同步", cloudResetOk:"已断开云端，回到本地模式",
-    cloudSyncFail:"云端同步失败", cloudLoadFail:"云端数据加载失败，已用本地缓存",
+    cloudTestOk:"连接成功，服务可访问", cloudTestFail:"连接失败", cloudConfigSaved:"云端配置已保存，请登录团队账号",
+    cloudConnected:"云端已登录并同步", cloudResetOk:"已清除云端配置，当前使用本地模式",
+    cloudSyncFail:"云端同步失败，修改已保存在本机", cloudLoadFail:"云端数据加载失败，当前显示本机缓存",
+    caTitle:"登录云端团队账号", caDesc:"请使用管理员在 Supabase 中创建的团队成员邮箱和密码。登录后才能读取和修改云端资料。",
+    caEmail:"邮箱", caPwd:"密码", caEnter:"登录", caBadLogin:"登录失败，请检查邮箱和密码", caNeedConfig:"请先配置云端项目并执行新版 SQL",
+    caLoggedIn:"已登录云端团队账号", caSignedInAs:"已登录：{email}", caNotSignedIn:"未登录云端团队账号", caLoggedOut:"已退出云端登录",
+    caNoAuth:"登录状态已失效，请重新登录", caSkip:"暂不登录", caEnteredEdit:"已登录并进入管理模式", caSignOutConfirm:"退出云端登录后，本机缓存的云端资料将不再显示。确定退出？", cloudResetConfirm:"确定清除本机保存的云端配置吗？云端数据不会被删除。",
+    cloudRefreshOk:"已加载云端最新数据", cloudRefreshConfirm:"将丢弃本机未同步修改，改用云端数据，是否继续？",
+    cloudPushConfirm:"将用当前本机数据覆盖云端版本，其他成员将看到这次覆盖。确认继续？", cloudPushOk:"本机数据已上传到云端", cloudPushEmpty:"云端尚未初始化，没有可拉取的数据",
+    cloudConflict:"云端已有更新版本，本次修改只保存在本机。请到「备份」页选择拉取云端或上传本机。",
+    cloudNoConfig:"请先在「备份」页配置并登录云端", cloudNoAuth:"请先登录云端团队账号", cloudDirtyConfirm:"本机还有未同步修改，确定继续？",
+    cloudErrNetwork:"无法连接云端服务，请检查网络或项目地址", cloudErrSchema:"云端尚未初始化数据表，请先执行新版 SQL", cloudErrAuth:"云端登录已失效或无权限，请重新登录", cloudErrConfig:"云端配置不正确", cloudErrTimeout:"连接云端超时",
+    actionBackup:"去备份", actionConfig:"配置云端", actionRetry:"重试连接", actionLogin:"登录云端", actionResolve:"处理同步", actionRefresh:"刷新状态",
+    statusLocalTitle:"本地模式", statusLocalDetail:"数据只保存在这台电脑的浏览器中，换设备不会自动同步。请定期导出备份。",
+    statusConnectingTitle:"正在连接云端", statusConnectingDetail:"正在检查云端账号与数据，请稍候…",
+    statusSyncingTitle:"正在同步修改", statusSyncingDetail:"本机修改正在写入云端，请稍候…",
+    statusOnlineTitle:"云端已同步", statusOnlineDetail:"最后同步：{time}",
+    statusOfflineTitle:"云端连接失败", statusOfflineDetail:"当前显示本机缓存，修改可能只保存在本机，请不要在此状态下交接给其他设备。",
+    statusAuthTitle:"需要登录云端", statusAuthDetail:"云端配置已保存，登录团队账号后才能读取和同步资料。",
+    statusEmptyTitle:"云端尚未初始化", statusEmptyDetail:"登录后可将当前本机数据上传为云端初始版本。",
+    statusDirtyTitle:"有修改尚未同步", statusDirtyDetail:"本次修改已保存在本机，尚未写入云端。请检查网络后处理同步。",
+    statusConflictTitle:"云端有更新版本", statusConflictDetail:"本机修改与云端版本冲突，未自动覆盖。请到「备份」页选择保留哪一份。",
+    gateTitle:"需要登录云端团队账号", gateDesc:"此设备保留了云端资料缓存。为保护供应商和报价信息，请登录后继续查看。",
+    cloudAccountSignedIn:"已登录：{email}", cloudAccountSignedOut:"未登录云端团队账号", cloudAccountRev:"云端版本：{n}", cloudAccountNotReady:"尚未同步",
+    footerNote:"Factory Database · 团队共享资料 · 请经常下载备份", footerWarn:"数据无价，请定期导出备份",
     supplier:"供应商", category:"分类", price:"价格", updated:"更新",
     fCity:"城市", spMore:"更多资料（选填）", fBusiness:"业务类型", fLead:"负责人", fWechat:"微信", fEmail:"邮箱", fAddress:"地址",
     fWorkers:"工人数", fArea:"厂房面积", fLines:"产线数量", fCapacity:"产能", fSpecialty:"专长", fMoq:"起订量 MOQ", fPayment:"付款方式",
@@ -640,7 +781,7 @@ var I18N = {
     spTitle:"Suppliers", spSub:"Manage partner factories and suppliers, contacts, main products and ratings.",
     pdTitle:"Products", pdSub:"Images, specs and prices for every product. Search and filter by category.",
     qtTitle:"Build a Quote", qtSub:"Select products to generate a quotation, print or export. Prices in CNY.",
-    bkTitle:"Backup", bkSub:"Data is stored in this browser. Export backups regularly and import to restore.",
+    bkTitle:"Backup", bkSub:"Export backups regularly. In cloud mode, signed-in team members share the same data across devices.",
     searchSuppliers:"Search suppliers, contacts, products…", searchProducts:"Search products, specs, suppliers…",
     allCats:"All Categories", clearFilter:"Clear", noData:"No data", noProducts:"No products",
     fName:"Name", fContact:"Contact", fPhone:"Contact Info", fMain:"Main Products", fRating:"Rating", fRatingNone:"TBD", fNote:"Notes",
@@ -650,8 +791,9 @@ var I18N = {
     delete:"Delete", edit:"Edit", save:"Save", cancel:"Cancel", confirmDelete:"Delete this item?",
     saved:"Saved", deleted:"Deleted", added:"Added",
     needAdmin:"Enter Edit Mode first to make changes",
-    amTitle:"Edit Mode", amPwd:"Password", amEnter:"Enter Edit Mode", amHint:"Wrong password. Default: YOURZ2026",
+    amTitle:"Edit Mode", amPwd:"Password", amEnter:"Enter Edit Mode", amHint:"Wrong password. Please try again.",
     amExited:"Left Edit Mode", amEntered:"Entered Edit Mode",
+    amLocalHint:"Local mode: this password only prevents accidental edits; it is not server-side access control",
     qtFilter:"Filter", qtClear:"Clear All", qtPrint:"Print / PDF", qtExport:"Export CSV",
     quoteEmpty:"Select products on the left to build the quote", quoteTitle:"Quotation", quoteNo:"Quote No.", quoteDate:"Date",
     quoteCompany:"Yiwu Youzi Electronic Technology Co., Ltd.", quoteAddr:"Addr: 17581, 4th St, 3F, Gate 38, Intl Trade City Zone 2, Yiwu", quoteTel:"Tel: +86 186 5996 3455",
@@ -661,22 +803,44 @@ var I18N = {
     bkExportTitle:"Export Full Backup", bkExportDesc:"Download a JSON backup with all suppliers and products. Recommended weekly.", bkExport:"Export Backup",
     bkImportTitle:"Import Backup", bkImportDesc:"Choose a previously exported JSON file to restore (overwrites current data).", bkImport:"Import File",
     bkExcelTitle:"Export Excel (CSV)", bkExcelDesc:"Export products as CSV, openable in Excel for organizing and sharing.", bkExcel:"Export CSV",
-    bkHowTitle:"Backup & Sharing", bkHow1:"Data is stored locally in this browser; it does not sync across computers automatically.",
-    bkHow2:"To share: export on computer A, send the file, import on computer B.",
-    bkHow3:"Click Edit Mode (top right), enter password to add/edit; browse mode is read-only.",
+    bkHowTitle:"Backup & Sharing", bkHow1:"Cloud mode requires team sign-in and shares data across members. Local mode is stored only in this browser.",
+    bkHow2:"The status banner shows the real connection state. If offline or unsynced, export a backup first and do not move to another device.",
+    bkHow3:"Cloud mode signs in with email/password; local mode uses the local password. All changes are recorded in the audit log.",
     bkExported:"Backup exported", bkImported:"Backup imported", bkImportErr:"Invalid backup file",
     csvExported:"CSV exported", lastBackup:"Never",
     imgUpload:"Upload", imgUse:"Use URL", imgPh:"No image", imgTip:"Keep images under 200KB; local images are stored in browser data.",
-    cloudTitle:"Cloud Sync (Supabase)", cloudDesc:"Once configured, data is stored in a cloud database. Any computer (incl. overseas) sees the same data.",
+    cloudTitle:"Cloud Sync (Supabase)", cloudDesc:"Configure a team project. Only signed-in members can read or change the cloud data.",
     cloudUrl:"Supabase Project URL", cloudKey:"anon public key",
-    cloudConnect:"Save & Connect", cloudTest:"Test", cloudReset:"Disconnect (local mode)",
-    cloudStatusOn:"Cloud Connected", cloudStatusOff:"Local Mode",
-    cloudSqlTitle:"First time: run this SQL once in Supabase SQL Editor", cloudSqlCopy:"Copy SQL", cloudSqlCopied:"SQL copied",
-    cloudNote:"Tip: anon key is for frontend use only. Never fill in the service_role key. Current local data will sync to cloud after connecting.",
+    cloudSave:"Save Config", cloudTest:"Test Connection", cloudReset:"Clear Cloud Config", cloudRefresh:"Pull Cloud Data", cloudPush:"Upload Local Data",
+    cloudStatusOn:"Cloud Synced", cloudStatusLocal:"Local Mode", cloudStatusConnecting:"Connecting…", cloudStatusOffline:"Cloud Offline", cloudStatusAuth:"Sign In Required", cloudStatusEmpty:"Cloud Not Initialized", cloudStatusDirty:"Unsynced", cloudStatusConflict:"Sync Conflict",
+    cloudSqlTitle:"First-time setup: run all SQL below in Supabase SQL Editor (create team users manually in Authentication)", cloudSqlCopy:"Copy SQL", cloudSqlCopied:"SQL copied",
+    cloudNote:"The anon key is safe in frontend code only with the sign-in policies below. Never put a service_role key here. Local data is not uploaded automatically: sign in, then use Upload Local Data once.",
     cloudNeed:"Fill in Project URL and anon key first", cloudConnecting:"Connecting…",
-    cloudTestOk:"Connected, cloud data is readable/writable", cloudTestFail:"Connection failed",
-    cloudConnected:"Cloud connected, data synced", cloudResetOk:"Disconnected, back to local mode",
-    cloudSyncFail:"Cloud sync failed", cloudLoadFail:"Cloud load failed, using local cache",
+    cloudTestOk:"Connection OK, service reachable", cloudTestFail:"Connection failed", cloudConfigSaved:"Cloud config saved. Please sign in to the team account.",
+    cloudConnected:"Signed in and synced", cloudResetOk:"Cloud config cleared; using local mode",
+    cloudSyncFail:"Cloud sync failed; your change is saved on this device", cloudLoadFail:"Cloud load failed; showing local cache",
+    caTitle:"Sign In to Cloud Team Account", caDesc:"Use a team member email and password created by the admin in Supabase. Sign-in is required to read or change cloud data.",
+    caEmail:"Email", caPwd:"Password", caEnter:"Sign In", caBadLogin:"Sign-in failed. Check email and password.", caNeedConfig:"Configure a cloud project and run the new SQL first",
+    caLoggedIn:"Signed in to cloud team account", caSignedInAs:"Signed in: {email}", caNotSignedIn:"Not signed in to cloud", caLoggedOut:"Signed out of cloud",
+    caNoAuth:"Session expired. Please sign in again.", caSkip:"Not now", caEnteredEdit:"Signed in and entered Edit Mode", caSignOutConfirm:"Signing out hides cached cloud data on this device. Sign out?", cloudResetConfirm:"Clear the saved cloud configuration on this device? Cloud data will not be deleted.",
+    cloudRefreshOk:"Latest cloud data loaded", cloudRefreshConfirm:"Discard unsynced local changes and use cloud data?",
+    cloudPushConfirm:"This will overwrite the cloud version with this device's data. Other members will see the overwrite. Continue?", cloudPushOk:"Local data uploaded to cloud", cloudPushEmpty:"Cloud is not initialized; nothing to pull",
+    cloudConflict:"Cloud has a newer version. This change is saved only on this device. Go to Backup to pull cloud or upload local data.",
+    cloudNoConfig:"Configure and sign in to cloud on the Backup page first", cloudNoAuth:"Sign in to the cloud team account first", cloudDirtyConfirm:"There are unsynced local changes. Continue?",
+    cloudErrNetwork:"Cannot reach cloud service. Check network or project URL.", cloudErrSchema:"Cloud table is not initialized. Run the new SQL first.", cloudErrAuth:"Cloud session expired or no permission. Sign in again.", cloudErrConfig:"Cloud configuration is invalid", cloudErrTimeout:"Cloud request timed out",
+    actionBackup:"Backup", actionConfig:"Configure Cloud", actionRetry:"Retry", actionLogin:"Sign In", actionResolve:"Resolve Sync", actionRefresh:"Refresh",
+    statusLocalTitle:"Local Mode", statusLocalDetail:"Data is stored only in this browser on this computer. Export backups regularly.",
+    statusConnectingTitle:"Connecting to Cloud", statusConnectingDetail:"Checking cloud account and data…",
+    statusSyncingTitle:"Syncing Changes", statusSyncingDetail:"Writing local changes to the cloud…",
+    statusOnlineTitle:"Cloud Synced", statusOnlineDetail:"Last synced: {time}",
+    statusOfflineTitle:"Cloud Connection Failed", statusOfflineDetail:"Showing local cache. Changes may stay on this device only; do not switch devices while offline.",
+    statusAuthTitle:"Sign In Required", statusAuthDetail:"Cloud is configured. Sign in to read and sync data.",
+    statusEmptyTitle:"Cloud Not Initialized", statusEmptyDetail:"Sign in, then upload this device's data as the initial cloud version.",
+    statusDirtyTitle:"Unsynced Changes", statusDirtyDetail:"Your change is saved on this device but not in the cloud yet. Check the network and resolve sync.",
+    statusConflictTitle:"Cloud Has a Newer Version", statusConflictDetail:"Local and cloud versions conflict and were not merged automatically. Choose which copy to keep on Backup.",
+    gateTitle:"Sign In to Cloud Team Account", gateDesc:"This device keeps a cached copy of cloud data. Sign in to continue viewing supplier and quote information.",
+    cloudAccountSignedIn:"Signed in: {email}", cloudAccountSignedOut:"Not signed in to cloud team account", cloudAccountRev:"Cloud version: {n}", cloudAccountNotReady:"Not synced yet",
+    footerNote:"Factory Database · Team-shared data · Export backups regularly", footerWarn:"Your data matters — export backups regularly",
     supplier:"Supplier", category:"Category", price:"Price", updated:"Updated",
     fCity:"City", spMore:"More (optional)", fBusiness:"Business", fLead:"Lead", fWechat:"WeChat", fEmail:"Email", fAddress:"Address",
     fWorkers:"Workers", fArea:"Area", fLines:"Lines", fCapacity:"Capacity", fSpecialty:"Specialty", fMoq:"MOQ", fPayment:"Payment",
@@ -726,8 +890,17 @@ var DB = loadDB();
 
 /* ---------- 云端（Supabase）数据层 ---------- */
 var CLOUD_KEY = "fdb_cloud_v1";
-var DEFAULT_CLOUD = { url:"https://cntbdorokcclacfgmfbk.supabase.co", key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNudGJkb3Jva2NjbGFjZmdtZmJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTM1ODIyMDcsImV4cCI6MjEwOTE1ODIwN30.LPGMVcoN11RiSVBYD2xiTNeWaS7XnzMCtHiub1x72Us" };
+var CLOUD_META_KEY = "fdb_cloud_meta_v1";
 var CLOUD = null; // {url, key, client}
+var CLOUD_STATUS = "local"; // local | connecting | syncing | online | auth | empty | offline | dirty | conflict
+var CLOUD_DETAIL = "";
+var CLOUD_SESSION = null;
+var CLOUD_BASE_REV = 0;
+var CLOUD_DIRTY = false;
+var CLOUD_LAST_SYNC = "";
+var CLOUD_CACHE_FROM_CLOUD = false;
+var CLOUD_PUSH_TIMER = null;
+var CLOUD_PUSHING = false;
 
 function loadDB(){
   try {
@@ -738,8 +911,9 @@ function loadDB(){
 }
 /* 兼容旧备份/旧本地数据：补齐供应商新字段与 audit */
 function normalizeDB(d){
-  d = JSON.parse(JSON.stringify(d));
+  d = JSON.parse(JSON.stringify(d||{}));
   if(!d.settings) d.settings = JSON.parse(JSON.stringify(DEFAULT_DATA.settings));
+  if(!d.settings.adminPwd) d.settings.adminPwd = DEFAULT_DATA.settings.adminPwd;
   d.suppliers = (d.suppliers||[]).map(function(s){
     if(!s.status) s.status = "active";
     if(!s.revision) s.revision = 0;
@@ -750,6 +924,7 @@ function normalizeDB(d){
     if(!s.quotes) s.quotes = [];
     return s;
   });
+  d.products = d.products||[];
   if(!Array.isArray(d.audit)) d.audit = [];
   return d;
 }
@@ -758,12 +933,16 @@ function logAudit(act, target){
   DB.audit.unshift({ at:new Date().toISOString().slice(0,16).replace("T"," "), act:act, target:target||"" });
   if(DB.audit.length>200) DB.audit = DB.audit.slice(0,200);
 }
-function saveDB(){
+function saveDB(options){
+  options = options || {};
   localStorage.setItem(DB_KEY, JSON.stringify(DB));
-  if(CLOUD){
-    cloudPushAll().then(function(){}).catch(function(e){
-      toast(T.cloudSyncFail+": "+e.message, false);
-    });
+  if(CLOUD && CLOUD_SESSION && !options.skipCloud){
+    CLOUD_DIRTY = true;
+    saveCloudMeta();
+    if(CLOUD_STATUS === "online") setCloudStatus("syncing");
+    else renderCloudUI();
+    clearTimeout(CLOUD_PUSH_TIMER);
+    CLOUD_PUSH_TIMER = setTimeout(function(){ cloudPushCurrent(false); }, 350);
   }
 }
 function loadCloudConfig(){
@@ -777,115 +956,345 @@ function saveCloudConfig(c){
   if(c) localStorage.setItem(CLOUD_KEY, JSON.stringify({url:c.url, key:c.key}));
   else localStorage.removeItem(CLOUD_KEY);
 }
+function loadCloudMeta(){
+  try{
+    var m = JSON.parse(localStorage.getItem(CLOUD_META_KEY)||"{}");
+    CLOUD_BASE_REV = Number(m.rev)||0;
+    CLOUD_DIRTY = !!m.dirty;
+    CLOUD_LAST_SYNC = m.lastSync||"";
+    CLOUD_CACHE_FROM_CLOUD = !!m.cacheFromCloud;
+  }catch(e){ CLOUD_BASE_REV=0; CLOUD_DIRTY=false; CLOUD_LAST_SYNC=""; CLOUD_CACHE_FROM_CLOUD=false; }
+}
+function saveCloudMeta(){
+  try{
+    localStorage.setItem(CLOUD_META_KEY, JSON.stringify({
+      rev:CLOUD_BASE_REV, dirty:CLOUD_DIRTY, lastSync:CLOUD_LAST_SYNC, cacheFromCloud:CLOUD_CACHE_FROM_CLOUD
+    }));
+  }catch(e){}
+}
 function initCloud(){
-  var c = loadCloudConfig() || DEFAULT_CLOUD;
-  if(!c || !window.supabase) return false;
-  CLOUD = { url:c.url, key:c.key, client: window.supabase.createClient(c.url, c.key) };
-  return true;
+  var c = loadCloudConfig();
+  if(!c || !window.supabase){ CLOUD=null; return false; }
+  try{
+    CLOUD = { url:c.url.replace(/\/+$/,""), key:c.key, client: window.supabase.createClient(c.url.replace(/\/+$/,""), c.key) };
+    return true;
+  }catch(e){
+    CLOUD = null;
+    CLOUD_DETAIL = String(e&&e.message||e||"");
+    return false;
+  }
 }
-async function cloudPull(){
-  if(!CLOUD) return null;
-  var sp = await CLOUD.client.from("suppliers").select("*");
-  var pd = await CLOUD.client.from("products").select("*");
-  if(sp.error) throw new Error(sp.error.message);
-  if(pd.error) throw new Error(pd.error.message);
-  return { suppliers: sp.data||[], products: pd.data||[] };
-}
-function spCloudRow(s){
-  return {
-    id:s.id, name:s.name, contact:s.contact||"", phone:s.phone||"", main:s.main||"", rating:s.rating||"", note:s.note||"",
-    city:s.city||"", status:s.status||"active", revision:Number(s.revision)||0,
-    business:s.business||"", lead:s.lead||"", wechat:s.wechat||"", email:s.email||"", address:s.address||"",
-    workers:Number(s.workers)||0, area:s.area||"", lines:Number(s.lines)||0, capacity:s.capacity||"", specialty:s.specialty||"",
-    moq:s.moq||"", payment:s.payment||"", risks:s.risks||"", owner:s.owner||"", checked:s.checked||"", source:s.source||"", other:s.other||"",
-    advantages:JSON.stringify(s.advantages||[]),
-    stocks:JSON.stringify(s.stocks||[]),
-    chats:JSON.stringify(s.chats||[]),
-    contacts:JSON.stringify(s.contacts||[]),
-    quotes:JSON.stringify(s.quotes||[])
-  };
-}
-function spFromCloudRow(r){
-  var s={ id:r.id, name:r.name, contact:r.contact||"", phone:r.phone||"", main:r.main||"", rating:r.rating||"", note:r.note||"",
-    city:r.city||"", status:r.status||"active", revision:Number(r.revision)||0,
-    business:r.business||"", lead:r.lead||"", wechat:r.wechat||"", email:r.email||"", address:r.address||"",
-    workers:Number(r.workers)||0, area:r.area||"", lines:Number(r.lines)||0, capacity:r.capacity||"", specialty:r.specialty||"",
-    moq:r.moq||"", payment:r.payment||"", risks:r.risks||"", owner:r.owner||"", checked:r.checked||"", source:r.source||"", other:r.other||"" };
-  try{ s.advantages=JSON.parse(r.advantages||"[]"); }catch(e){ s.advantages=[]; }
-  try{ s.stocks=JSON.parse(r.stocks||"[]"); }catch(e){ s.stocks=[]; }
-  try{ s.chats=JSON.parse(r.chats||"[]"); }catch(e){ s.chats=[]; }
-  try{ s.contacts=JSON.parse(r.contacts||"[]"); }catch(e){ s.contacts=[]; }
-  try{ s.quotes=JSON.parse(r.quotes||"[]"); }catch(e){ s.quotes=[]; }
-  return s;
-}
-async function cloudPushAll(){
-  if(!CLOUD) return;
-  var sp = DB.suppliers.map(spCloudRow);
-  var pd = DB.products.map(function(p){
-    return { id:p.id, name:p.name, category:p.category||"", supplier:p.supplier||"", image:p.image||"", params:p.params||"", price:Number(p.price)||0, note:p.note||"" };
+function withTimeout(promise, ms){
+  return new Promise(function(resolve,reject){
+    var done=false;
+    var timer=setTimeout(function(){ if(!done){ done=true; reject(new Error("TIMEOUT")); } }, ms||12000);
+    Promise.resolve(promise).then(function(v){
+      if(!done){ done=true; clearTimeout(timer); resolve(v); }
+    },function(e){
+      if(!done){ done=true; clearTimeout(timer); reject(e); }
+    });
   });
-  var a = await CLOUD.client.from("suppliers").upsert(sp, {onConflict:"id"});
-  if(a.error) throw new Error(a.error.message);
-  var b = await CLOUD.client.from("products").upsert(pd, {onConflict:"id"});
-  if(b.error) throw new Error(b.error.message);
-  // 清理云端已删除的产品（本地删掉、云端仍留的记录）
-  var localIds = {};
-  DB.products.forEach(function(p){ localIds[p.id]=1; });
-  var r = await CLOUD.client.from("products").select("id");
-  if(r.error) throw new Error(r.error.message);
-  var gone = (r.data||[]).map(function(x){ return x.id; }).filter(function(id){ return !localIds[id]; });
-  if(gone.length){
-    var d = await CLOUD.client.from("products").delete().in("id", gone);
-    if(d.error) throw new Error(d.error.message);
+}
+function cloudErrText(e){
+  var m = String((e&&e.message)||e||"");
+  if(m==="TIMEOUT") return T.cloudErrTimeout;
+  if(/Failed to fetch|NetworkError|Load failed|ERR_|ECONN|ENOTFOUND|fetch/i.test(m)) return T.cloudErrNetwork;
+  if(/app_state|schema cache|does not exist|relation/i.test(m)) return T.cloudErrSchema;
+  if(/JWT|not authenticated|Invalid login|Invalid API key|permission denied|row-level|401|403/i.test(m)) return T.cloudErrAuth;
+  return m || T.cloudTestFail;
+}
+function cloudPayload(){
+  var copy = JSON.parse(JSON.stringify({
+    _v:3,
+    settings: DB.settings||{},
+    suppliers: DB.suppliers||[],
+    products: DB.products||[],
+    audit: DB.audit||[]
+  }));
+  if(copy.settings) delete copy.settings.adminPwd;
+  copy._exportedAt = new Date().toISOString();
+  return copy;
+}
+async function cloudPullState(){
+  if(!CLOUD) throw new Error("NO_CLOUD");
+  var r = await withTimeout(CLOUD.client.from("app_state").select("id,data,revision,updated_at,updated_by").eq("id","main").maybeSingle(), 12000);
+  if(r.error) throw new Error(r.error.message||"cloud pull failed");
+  return r.data || null;
+}
+async function cloudInsertState(data, email){
+  var now = new Date().toISOString();
+  var r = await withTimeout(CLOUD.client.from("app_state").insert({
+    id:"main", data:data, revision:1, updated_at:now, updated_by:email||""
+  }).select("revision,updated_at").single(), 15000);
+  if(r.error){
+    if(r.error.code==="23505") throw new Error("CONFLICT");
+    throw new Error(r.error.message||"cloud insert failed");
+  }
+  return r.data;
+}
+async function cloudUpdateState(data, baseRev, email){
+  var now = new Date().toISOString();
+  var r = await withTimeout(CLOUD.client.from("app_state").update({
+    data:data, revision:baseRev+1, updated_at:now, updated_by:email||""
+  }).eq("id","main").eq("revision",baseRev).select("revision,updated_at").maybeSingle(), 15000);
+  if(r.error) throw new Error(r.error.message||"cloud update failed");
+  if(!r.data) throw new Error("CONFLICT");
+  return r.data;
+}
+function applyCloudRow(row){
+  var oldPwd = (DB.settings&&DB.settings.adminPwd) || DEFAULT_DATA.settings.adminPwd;
+  var incoming = row.data || {};
+  if(typeof incoming === "string") incoming = JSON.parse(incoming);
+  incoming.settings = incoming.settings || {};
+  incoming.settings.adminPwd = oldPwd;
+  DB = normalizeDB(incoming);
+  DB.settings.adminPwd = oldPwd;
+  CLOUD_BASE_REV = Number(row.revision)||0;
+  CLOUD_DIRTY = false;
+  CLOUD_CACHE_FROM_CLOUD = true;
+  CLOUD_LAST_SYNC = row.updated_at||new Date().toISOString();
+  localStorage.setItem(DB_KEY, JSON.stringify(DB));
+  saveCloudMeta();
+  renderAll();
+  updateAuthGate();
+}
+async function cloudPushCurrent(force){
+  if(!CLOUD || !CLOUD_SESSION){ setCloudStatus(CLOUD ? "auth" : "local"); return false; }
+  if(CLOUD_PUSHING) return false;
+  CLOUD_PUSHING = true;
+  if(CLOUD_STATUS !== "dirty" && CLOUD_STATUS !== "conflict") setCloudStatus("syncing");
+  try{
+    var email = (CLOUD_SESSION.user&&CLOUD_SESSION.user.email)||"";
+    var data = cloudPayload();
+    var res;
+    if(force){
+      var remote = await cloudPullState();
+      res = remote ? await cloudUpdateState(data, Number(remote.revision)||0, email) : await cloudInsertState(data, email);
+    } else if(!CLOUD_BASE_REV){
+      var remote0 = await cloudPullState();
+      if(remote0) throw new Error("CONFLICT");
+      res = await cloudInsertState(data, email);
+    } else {
+      res = await cloudUpdateState(data, CLOUD_BASE_REV, email);
+    }
+    CLOUD_BASE_REV = Number(res.revision)||CLOUD_BASE_REV+1;
+    CLOUD_DIRTY = false;
+    CLOUD_CACHE_FROM_CLOUD = true;
+    CLOUD_LAST_SYNC = res.updated_at||new Date().toISOString();
+    saveCloudMeta();
+    setCloudStatus("online");
+    return true;
+  }catch(e){
+    var msg = String((e&&e.message)||e||"");
+    if(msg==="CONFLICT"){
+      saveCloudMeta();
+      setCloudStatus("conflict");
+      toast(T.cloudConflict,false);
+    } else if(/JWT|not authenticated|permission denied|row-level|401|403|Invalid login/i.test(msg)){
+      CLOUD_SESSION = null;
+      saveCloudMeta();
+      setCloudStatus("auth");
+      toast(T.cloudErrAuth,false);
+    } else {
+      saveCloudMeta();
+      setCloudStatus(CLOUD_DIRTY ? "dirty" : "offline", cloudErrText(e));
+      toast(T.cloudSyncFail+": "+cloudErrText(e),false);
+    }
+    return false;
+  } finally {
+    CLOUD_PUSHING = false;
   }
 }
 async function cloudTestConnection(url, key){
-  var cl = window.supabase.createClient(url, key);
-  var r = await cl.from("suppliers").select("id").limit(1);
-  if(r.error) throw new Error(r.error.message);
+  var clean = String(url||"").replace(/\/+$/,"");
+  var r = await withTimeout(fetch(clean+"/rest/v1/", {
+    headers:{ apikey:key, Authorization:"Bearer "+key }
+  }), 12000);
+  if(!r.ok) throw new Error("HTTP "+r.status);
   return true;
 }
-function refreshCats(){
-  var m = {};
-  DB.products.forEach(function(p){ if(p.category) m[p.category]=1; });
-  CATS = Object.keys(m).sort();
+async function restoreCloudSession(){
+  if(!CLOUD){ setCloudStatus("local"); updateAuthGate(); return; }
+  setCloudStatus("connecting");
+  try{
+    var res = await withTimeout(CLOUD.client.auth.getSession(), 8000);
+    CLOUD_SESSION = (res && res.data && res.data.session) || null;
+  }catch(e){ CLOUD_SESSION = null; }
+  updateAuthGate();
+  if(!CLOUD_SESSION){ setCloudStatus("auth"); return; }
+  await cloudRefresh(false);
 }
-var CLOUD_SQL = "-- 工厂资料库建表语句（在 Supabase SQL Editor 中执行一次即可）\n-- 若已执行过旧版建表，直接运行下面全部 ALTER 即可升级，无需重建\ncreate table if not exists public.suppliers (\n  id text primary key,\n  name text not null,\n  contact text,\n  phone text,\n  main text,\n  rating text,\n  note text\n);\ncreate table if not exists public.products (\n  id text primary key,\n  name text not null,\n  category text,\n  supplier text,\n  image text,\n  params text,\n  price numeric,\n  note text\n);\nalter table public.suppliers add column if not exists city text;\nalter table public.suppliers add column if not exists status text default 'active';\nalter table public.suppliers add column if not exists revision bigint default 0;\nalter table public.suppliers add column if not exists business text;\nalter table public.suppliers add column if not exists lead text;\nalter table public.suppliers add column if not exists wechat text;\nalter table public.suppliers add column if not exists email text;\nalter table public.suppliers add column if not exists address text;\nalter table public.suppliers add column if not exists workers bigint default 0;\nalter table public.suppliers add column if not exists area text;\nalter table public.suppliers add column if not exists lines bigint default 0;\nalter table public.suppliers add column if not exists capacity text;\nalter table public.suppliers add column if not exists specialty text;\nalter table public.suppliers add column if not exists moq text;\nalter table public.suppliers add column if not exists payment text;\nalter table public.suppliers add column if not exists risks text;\nalter table public.suppliers add column if not exists owner text;\nalter table public.suppliers add column if not exists checked text;\nalter table public.suppliers add column if not exists source text;\nalter table public.suppliers add column if not exists other text;\nalter table public.suppliers add column if not exists advantages text default '[]';\nalter table public.suppliers add column if not exists stocks text default '[]';\nalter table public.suppliers add column if not exists chats text default '[]';\nalter table public.suppliers add column if not exists contacts text default '[]';\nalter table public.suppliers add column if not exists quotes text default '[]';\nalter table public.suppliers enable row level security;\nalter table public.products enable row level security;\ndrop policy if exists \"anon all suppliers\" on public.suppliers;\ndrop policy if exists \"anon all products\" on public.products;\ncreate policy \"anon all suppliers\" on public.suppliers for all using (true) with check (true);\ncreate policy \"anon all products\" on public.products for all using (true) with check (true);\ngrant all on public.suppliers to anon, authenticated;\ngrant all on public.products to anon, authenticated;";
-function updateCloudUI(ok){
-  var tag=$("cloudStatus");
-  var hc=$("headerCloud");
-  if(ok && CLOUD){
-    tag.textContent = T.cloudStatusOn;
-    tag.className = "tag";
-    tag.style.background="rgba(52,211,153,.12)";
-    tag.style.color="var(--success)";
-    tag.style.borderColor="rgba(52,211,153,.4)";
-    if(hc){ hc.textContent=T.cloudStatusOn; hc.className="tag"; hc.style.background="rgba(52,211,153,.12)"; hc.style.color="var(--success)"; hc.style.borderColor="rgba(52,211,153,.4)"; hc.style.display=""; }
-  } else {
-    tag.textContent = T.cloudStatusOff;
-    tag.className = "tag amber";
-    if(hc){ hc.textContent=T.cloudStatusOff; hc.className="tag amber"; hc.style.display=""; }
+async function cloudRefresh(manual){
+  if(!CLOUD){ setCloudStatus("local"); updateAuthGate(); return; }
+  if(!CLOUD_SESSION){ setCloudStatus("auth"); if(manual) toast(T.caNoAuth,false); return; }
+  var wasDirty = CLOUD_DIRTY;
+  if(wasDirty && manual && !confirm(T.cloudRefreshConfirm)) return;
+  if(wasDirty && !manual){ setCloudStatus("dirty"); return; }
+  setCloudStatus("connecting");
+  try{
+    var row = await cloudPullState();
+    if(!row){
+      CLOUD_BASE_REV = 0;
+      CLOUD_CACHE_FROM_CLOUD = false;
+      saveCloudMeta();
+      setCloudStatus("empty");
+      if(manual) toast(T.cloudPushEmpty,false);
+      updateAuthGate();
+      return;
+    }
+    applyCloudRow(row);
+    setCloudStatus("online");
+    if(manual) toast(T.cloudRefreshOk,true);
+  }catch(e){
+    setCloudStatus(wasDirty ? "dirty" : "offline", cloudErrText(e));
+    toast(T.cloudLoadFail+": "+cloudErrText(e),false);
   }
-  var c = loadCloudConfig() || DEFAULT_CLOUD;
-  if(c){
-    $("cloudUrl").value = c.url;
-    $("cloudKey").value = c.key;
+}
+async function cloudSignIn(email, password){
+  if(!CLOUD) throw new Error(T.caNeedConfig);
+  var r = await withTimeout(CLOUD.client.auth.signInWithPassword({email:email,password:password}), 15000);
+  if(r.error) throw new Error(r.error.message||"login failed");
+  CLOUD_SESSION = r.data.session || null;
+  updateAuthGate();
+  setCloudStatus("connecting");
+  await cloudRefresh(false);
+  return true;
+}
+async function cloudSignOutNow(){
+  if(!CLOUD) return;
+  try{ await withTimeout(CLOUD.client.auth.signOut(), 8000); }catch(e){}
+  CLOUD_SESSION = null;
+  ADMIN = false;
+  updateEditToggleUI();
+  setCloudStatus("auth");
+  updateAuthGate();
+  renderAll();
+}
+async function cloudUploadLocal(force){
+  if(!CLOUD){ toast(T.cloudNoConfig,false); switchView("backup"); return; }
+  if(!CLOUD_SESSION){ openCloudLogin(); return; }
+  if(!ADMIN && !force){ toast(T.needAdmin,false); return; }
+  if(!confirm(T.cloudPushConfirm)) return;
+  var ok = await cloudPushCurrent(true);
+  if(ok){
+    clearTimeout(CLOUD_PUSH_TIMER);
+    toast(T.cloudPushOk,true);
+    renderAll();
   }
-  $("cloudHelp").innerHTML =
-    '<div style="border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--surface2);margin-top:4px">'+
-    '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'+
-    '<span style="color:var(--muted)">'+esc(T.cloudSqlTitle)+'</span>'+
-    '<button class="btn ghost sm" id="cloudSqlCopy" style="margin:0">'+esc(T.cloudSqlCopy)+'</button></div>'+
-    '<pre style="margin:0;font-size:11px;line-height:1.5;color:var(--text);overflow-x:auto;white-space:pre-wrap;word-break:break-all">'+esc(CLOUD_SQL)+'</pre></div>'+
-    '<div style="margin-top:8px;color:var(--accent2)">'+esc(T.cloudNote)+'</div>';
-  var copyBtn=$("cloudSqlCopy");
-  if(copyBtn) copyBtn.addEventListener("click",function(){
-    var ta=document.createElement("textarea");
-    ta.value=CLOUD_SQL; document.body.appendChild(ta); ta.select();
-    try{ document.execCommand("copy"); }catch(e){}
-    ta.remove();
-    toast(T.cloudSqlCopied,true);
-  });
+}
+function openCloudLogin(){
+  if(!CLOUD){
+    toast(T.caNeedConfig,false);
+    switchView("backup");
+    setTimeout(function(){ if($("cloudUrl")) $("cloudUrl").focus(); },150);
+    return;
+  }
+  $("caHint").style.display="none";
+  $("caPwd").value="";
+  $("modalCloudAuth").classList.add("open");
+  setTimeout(function(){ $("caEmail").focus(); },60);
+}
+function fmtCloudTime(v){
+  if(!v) return T.cloudAccountNotReady;
+  var d = new Date(v);
+  if(isNaN(d.getTime())) return String(v);
+  return d.toLocaleString(LANG==="zh"?"zh-CN":"en-US",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"});
+}
+function updateAuthGate(){
+  var gated = !!(CLOUD && CLOUD_CACHE_FROM_CLOUD && !CLOUD_SESSION);
+  document.body.classList.toggle("gated", gated);
+  var gate=$("authGate");
+  if(gate) gate.style.display = gated ? "block" : "none";
+}
+var CLOUD_SQL = "-- YOURZ Factory Database v3：团队登录 + 单文档版本控制\n-- 在 Supabase SQL Editor 执行全部语句；团队成员请在 Authentication > Users 中手动创建\ncreate table if not exists public.app_state (\n  id text primary key,\n  data jsonb not null,\n  revision bigint not null default 1,\n  updated_at timestamptz not null default now(),\n  updated_by text\n);\nalter table public.app_state enable row level security;\nrevoke all on public.app_state from anon;\ngrant select, insert, update, delete on public.app_state to authenticated;\ndrop policy if exists \"team read app_state\" on public.app_state;\ndrop policy if exists \"team insert app_state\" on public.app_state;\ndrop policy if exists \"team update app_state\" on public.app_state;\ndrop policy if exists \"team delete app_state\" on public.app_state;\ncreate policy \"team read app_state\" on public.app_state for select to authenticated using (true);\ncreate policy \"team insert app_state\" on public.app_state for insert to authenticated with check (true);\ncreate policy \"team update app_state\" on public.app_state for update to authenticated using (true) with check (true);\ncreate policy \"team delete app_state\" on public.app_state for delete to authenticated using (true);\n-- 封堵旧版匿名读写（若旧表不存在会自动跳过）\ndo $$\nbegin\n  if to_regclass('public.suppliers') is not null then\n    execute 'drop policy if exists \"anon all suppliers\" on public.suppliers';\n    execute 'revoke all on public.suppliers from anon';\n  end if;\n  if to_regclass('public.products') is not null then\n    execute 'drop policy if exists \"anon all products\" on public.products';\n    execute 'revoke all on public.products from anon';\n  end if;\nend $$;\n-- 报价单附件：私有存储桶 + 登录成员访问，打开时生成 1 小时临时链接\ninsert into storage.buckets (id, name, public) values ('quotes','quotes',false)\non conflict (id) do update set public = false;\ndrop policy if exists \"team read quotes\" on storage.objects;\ndrop policy if exists \"team insert quotes\" on storage.objects;\ndrop policy if exists \"team delete quotes\" on storage.objects;\ncreate policy \"team read quotes\" on storage.objects for select to authenticated using (bucket_id = 'quotes');\ncreate policy \"team insert quotes\" on storage.objects for insert to authenticated with check (bucket_id = 'quotes');\ncreate policy \"team delete quotes\" on storage.objects for delete to authenticated using (bucket_id = 'quotes');";
+function setCloudStatus(status, detail){
+  CLOUD_STATUS = status;
+  CLOUD_DETAIL = detail || "";
+  renderCloudUI();
+}
+function cloudStatusTagStyle(el, color, bg, border){
+  if(!el) return;
+  el.className = "tag";
+  el.style.background = bg;
+  el.style.color = color;
+  el.style.borderColor = border;
+}
+function renderCloudUI(){
+  if(!$("statusBanner")) return;
+  var tag=$("cloudStatus"), hc=$("headerCloud");
+  var shortLabel = {
+    local:T.cloudStatusLocal, connecting:T.cloudStatusConnecting, syncing:T.cloudStatusConnecting,
+    online:T.cloudStatusOn, auth:T.cloudStatusAuth, empty:T.cloudStatusEmpty,
+    offline:T.cloudStatusOffline, dirty:T.cloudStatusDirty, conflict:T.cloudStatusConflict
+  }[CLOUD_STATUS] || T.cloudStatusLocal;
+  if(tag) tag.textContent = shortLabel;
+  if(hc) hc.textContent = shortLabel;
+
+  var meta = {
+    local:{cls:"", title:T.statusLocalTitle, detail:T.statusLocalDetail, color:"var(--accent2)", bg:"rgba(245,158,11,.12)", border:"rgba(245,158,11,.4)"},
+    connecting:{cls:"info", title:T.statusConnectingTitle, detail:T.statusConnectingDetail, color:"var(--accent)", bg:"rgba(56,189,248,.12)", border:"rgba(56,189,248,.4)"},
+    syncing:{cls:"info", title:T.statusSyncingTitle, detail:T.statusSyncingDetail, color:"var(--accent)", bg:"rgba(56,189,248,.12)", border:"rgba(56,189,248,.4)"},
+    online:{cls:"online", title:T.statusOnlineTitle, detail:T.statusOnlineDetail.replace("{time}",fmtCloudTime(CLOUD_LAST_SYNC)), color:"var(--success)", bg:"rgba(52,211,153,.12)", border:"rgba(52,211,153,.4)"},
+    auth:{cls:"warn", title:T.statusAuthTitle, detail:T.statusAuthDetail, color:"var(--accent2)", bg:"rgba(245,158,11,.12)", border:"rgba(245,158,11,.4)"},
+    empty:{cls:"info", title:T.statusEmptyTitle, detail:T.statusEmptyDetail, color:"var(--accent)", bg:"rgba(56,189,248,.12)", border:"rgba(56,189,248,.4)"},
+    offline:{cls:"error", title:T.statusOfflineTitle, detail:(T.statusOfflineDetail+(CLOUD_DETAIL?" "+CLOUD_DETAIL:"")), color:"var(--danger)", bg:"rgba(248,113,113,.12)", border:"rgba(248,113,113,.4)"},
+    dirty:{cls:"warn", title:T.statusDirtyTitle, detail:(T.statusDirtyDetail+(CLOUD_DETAIL?" "+CLOUD_DETAIL:"")), color:"var(--accent2)", bg:"rgba(245,158,11,.12)", border:"rgba(245,158,11,.4)"},
+    conflict:{cls:"error", title:T.statusConflictTitle, detail:T.statusConflictDetail, color:"var(--danger)", bg:"rgba(248,113,113,.12)", border:"rgba(248,113,113,.4)"}
+  }[CLOUD_STATUS] || {};
+  var banner=$("statusBanner");
+  banner.className = "status-banner" + (meta.cls ? " "+meta.cls : "");
+  $("statusTitle").textContent = meta.title || "";
+  $("statusDetail").textContent = meta.detail || "";
+  cloudStatusTagStyle(tag, meta.color, meta.bg, meta.border);
+  cloudStatusTagStyle(hc, meta.color, meta.bg, meta.border);
+  if(hc) hc.style.display = "";
+
+  var actions = "";
+  var btn = function(action,label,primary){ return '<button class="btn '+(primary?'':'ghost ')+'sm" data-status-action="'+action+'">'+esc(label)+'</button>'; };
+  if(CLOUD_STATUS==="local") actions = btn("backup",T.actionBackup) + btn("config",T.actionConfig);
+  else if(CLOUD_STATUS==="offline") actions = btn("retry",T.actionRetry,true) + btn("config",T.actionConfig);
+  else if(CLOUD_STATUS==="auth") actions = btn("login",T.actionLogin,true) + btn("config",T.actionConfig);
+  else if(CLOUD_STATUS==="empty") actions = btn("push",T.cloudPush,true) + btn("backup",T.actionBackup);
+  else if(CLOUD_STATUS==="dirty" || CLOUD_STATUS==="conflict") actions = btn("resolve",T.actionResolve,true) + btn("backup",T.actionBackup);
+  else actions = btn("backup",T.actionBackup);
+  $("statusActions").innerHTML = actions;
+
+  var c = loadCloudConfig();
+  if(c && $("cloudUrl") && document.activeElement!==$("cloudUrl")) $("cloudUrl").value = c.url;
+  if(c && $("cloudKey") && document.activeElement!==$("cloudKey")) $("cloudKey").value = c.key;
+  var account=$("cloudAccount");
+  if(account){
+    if(CLOUD){
+      account.style.display="flex";
+      var who = CLOUD_SESSION && CLOUD_SESSION.user && CLOUD_SESSION.user.email;
+      account.innerHTML = '<span>'+(who ? esc(T.cloudAccountSignedIn.replace("{email}",who)) : esc(T.cloudAccountSignedOut))+'</span>'+
+        '<span>·</span><span>'+esc(T.cloudAccountRev.replace("{n}",CLOUD_BASE_REV||0))+'</span>'+
+        '<span>·</span><span>'+esc(CLOUD_LAST_SYNC ? fmtCloudTime(CLOUD_LAST_SYNC) : T.cloudAccountNotReady)+'</span>';
+    } else { account.style.display="none"; account.innerHTML=""; }
+  }
+  if($("cloudLogin")) $("cloudLogin").style.display = (CLOUD && !CLOUD_SESSION) ? "" : "none";
+  if($("cloudSignOut")) $("cloudSignOut").style.display = (CLOUD && CLOUD_SESSION) ? "" : "none";
+  if($("cloudRefresh")) $("cloudRefresh").disabled = !(CLOUD && CLOUD_SESSION);
+  if($("cloudPush")) $("cloudPush").disabled = !(CLOUD && CLOUD_SESSION);
+
+  var help=$("cloudHelp");
+  if(help){
+    help.innerHTML =
+      '<div style="border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--surface2);margin-top:4px">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px">'+
+      '<span style="color:var(--muted)">'+esc(T.cloudSqlTitle)+'</span>'+
+      '<button class="btn ghost sm" id="cloudSqlCopy" style="margin:0;flex-shrink:0">'+esc(T.cloudSqlCopy)+'</button></div>'+
+      '<pre style="margin:0;font-size:11px;line-height:1.5;color:var(--text);overflow-x:auto;white-space:pre-wrap;word-break:break-word;max-height:300px">'+esc(CLOUD_SQL)+'</pre></div>'+
+      '<div style="margin-top:8px;color:var(--accent2)">'+esc(T.cloudNote)+'</div>';
+    var copyBtn=$("cloudSqlCopy");
+    if(copyBtn) copyBtn.addEventListener("click",function(){
+      var ta=document.createElement("textarea");
+      ta.value=CLOUD_SQL; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(e){}
+      ta.remove();
+      toast(T.cloudSqlCopied,true);
+    });
+  }
 }
 
 /* ---------- 工具 ---------- */
@@ -911,6 +1320,13 @@ function requireAdmin(act){
   return true;
 }
 
+/* ---------- 分类缓存 ---------- */
+function refreshCats(){
+  var m = {};
+  DB.products.forEach(function(p){ if(p.category) m[p.category]=1; });
+  CATS = Object.keys(m).sort();
+}
+
 /* ---------- 多语言应用 ---------- */
 function applyI18n(){
   document.querySelectorAll("[data-i18n]").forEach(function(el){
@@ -921,7 +1337,9 @@ function applyI18n(){
     var k=el.getAttribute("data-i18n-ph");
     if(T[k]!=null) el.setAttribute("placeholder",T[k]);
   });
+  document.documentElement.lang = LANG==="zh" ? "zh-CN" : "en";
   document.title = LANG==="zh" ? "Factory Database / 工厂资料库" : "Factory Database / Shared Supplier Database";
+  if(typeof renderCloudUI==="function") renderCloudUI();
 }
 
 /* ---------- 渲染：总览 ---------- */
@@ -939,6 +1357,16 @@ function renderOverview(){
 var SP_SHOW_TRASH = false;   // 回收站视图开关
 var SP_DETAIL_ID = null;     // 详情展开的供应商 id
 
+function spActionsHTML(s, inTrash){
+  if(inTrash){
+    return isAdmin()
+      ? '<button class="btn ghost sm" onclick="restoreSp(\''+s.id+'\')">'+esc(T.spRestore)+'</button><button class="btn danger sm" onclick="permDelSp(\''+s.id+'\')">'+esc(T.spDelForever)+'</button>'
+      : '<button class="btn ghost sm" onclick="toast(T.needAdmin,false)">'+esc(T.spRestore)+'</button>';
+  }
+  return '<button class="btn ghost sm" onclick="toggleSpDetail(\''+s.id+'\')">'+(SP_DETAIL_ID===s.id?esc(T.spCollapse):esc(T.spDetail))+'</button>'+
+    (isAdmin()?'<button class="btn ghost sm" onclick="editSp(\''+s.id+'\')">'+esc(T.edit)+'</button><button class="btn danger sm" onclick="delSp(\''+s.id+'\')">'+esc(T.delete)+'</button>'
+              :'<button class="btn ghost sm" onclick="toast(T.needAdmin,false)">'+esc(T.edit)+'</button>');
+}
 function renderSuppliers(){
   var q = ($("spSearch").value||"").trim().toLowerCase();
   var list = DB.suppliers.filter(function(s){
@@ -950,18 +1378,6 @@ function renderSuppliers(){
   $("spTbody").innerHTML = list.map(function(s){
     var cnt = DB.products.filter(function(p){ return p.supplier===s.name; }).length;
     var inTrash = s.status==="deleted";
-    var act;
-    if(inTrash){
-      act = isAdmin()
-        ? '<div class="row-actions"><button class="btn ghost sm" onclick="restoreSp(\''+s.id+'\')">'+esc(T.spRestore)+'</button><button class="btn danger sm" onclick="permDelSp(\''+s.id+'\')">'+esc(T.spDelForever)+'</button></div>'
-        : '<div class="row-actions"><button class="btn ghost sm" onclick="toast(T.needAdmin,false)">'+esc(T.spRestore)+'</button></div>';
-    } else {
-      act = '<div class="row-actions">'+
-        '<button class="btn ghost sm" onclick="toggleSpDetail(\''+s.id+'\')">'+(SP_DETAIL_ID===s.id?esc(T.spCollapse):esc(T.spDetail))+'</button>'+
-        (isAdmin()?'<button class="btn ghost sm" onclick="editSp(\''+s.id+'\')">'+esc(T.edit)+'</button><button class="btn danger sm" onclick="delSp(\''+s.id+'\')">'+esc(T.delete)+'</button>'
-                  :'<button class="btn ghost sm" onclick="toast(T.needAdmin,false)">'+esc(T.edit)+'</button>')+
-        '</div>';
-    }
     var statusCell = inTrash
       ? '<td><span class="tag recycle">'+esc(T.spInTrash)+'</span></td>'
       : '<td>'+esc(s.city||"-")+'</td>';
@@ -970,11 +1386,28 @@ function renderSuppliers(){
       '<td>'+esc(s.contact||"-")+'</td><td>'+esc(s.phone||"-")+'</td>'+
       '<td>'+esc(s.main||"-")+'</td>'+
       '<td>'+(s.rating?'<span class="tag">'+esc(s.rating)+'</span>':'<span class="tag amber">'+esc(T.fRatingNone)+'</span>')+'</td>'+
-      '<td>'+cnt+'</td><td>'+act+'</td></tr>'+
-      (SP_DETAIL_ID===s.id ? spDetailRowHTML(s) : "");
+      '<td>'+cnt+'</td><td><div class="row-actions">'+spActionsHTML(s,inTrash)+'</div></td></tr>'+
+      (SP_DETAIL_ID===s.id ? '<tr class="sp-detail-row"><td colspan="8"><div class="sp-detail">'+spDetailInnerHTML(s)+'</div></td></tr>' : "");
+  }).join("");
+
+  $("spCards").innerHTML = list.map(function(s){
+    var cnt = DB.products.filter(function(p){ return p.supplier===s.name; }).length;
+    var inTrash = s.status==="deleted";
+    var rating = s.rating ? '<span class="tag">'+esc(s.rating)+'</span>' : '<span class="tag amber">'+esc(T.fRatingNone)+'</span>';
+    return '<div class="sp-card"><div class="sp-card-head"><div><div class="name">'+esc(s.name)+'</div>'+(s.note?'<div class="sub">'+esc(s.note)+'</div>':'')+'</div>'+rating+'</div>'+
+      '<div class="sp-card-grid">'+
+        '<div><span>'+esc(inTrash?T.fRating:T.fCity)+'</span><b>'+(inTrash?'<span class="tag recycle">'+esc(T.spInTrash)+'</span>':esc(s.city||"-"))+'</b></div>'+
+        '<div><span>'+esc(T.fContact)+'</span><b>'+esc(s.contact||"-")+'</b></div>'+
+        '<div><span>'+esc(T.fPhone)+'</span><b>'+esc(s.phone||"-")+'</b></div>'+
+        '<div><span>'+esc(T.fMain)+'</span><b>'+esc(s.main||"-")+'</b></div>'+
+        '<div><span>'+esc(T.fProdCount)+'</span><b>'+cnt+'</b></div>'+
+      '</div>'+
+      '<div class="sp-card-actions">'+spActionsHTML(s,inTrash)+'</div>'+
+      (SP_DETAIL_ID===s.id ? '<div class="sp-detail">'+spDetailInnerHTML(s)+'</div>' : '')+
+    '</div>';
   }).join("");
 }
-function spDetailRowHTML(s){
+function spDetailInnerHTML(s){
   var kv = [
     [T.fBusiness, s.business], [T.fLead, s.lead], [T.fWechat, s.wechat], [T.fEmail, s.email],
     [T.fAddress, s.address], [T.fWorkers, s.workers], [T.fArea, s.area], [T.fLines, s.lines],
@@ -989,8 +1422,7 @@ function spDetailRowHTML(s){
   var secBtn = function(kind){
     return editable ? '<button class="btn ghost sm" onclick="openChildModal(\''+s.id+'\',\''+kind+'\',null)">'+esc(T.chAdd)+'</button>' : '';
   };
-  return '<tr class="sp-detail-row"><td colspan="8"><div class="sp-detail">'+
-    (adv?'<div class="child-sec" style="margin-bottom:10px"><h4>'+esc(T.fAdvantages)+'</h4><div style="display:flex;gap:6px;flex-wrap:wrap">'+adv+'</div></div>':'')+
+  return (adv?'<div class="child-sec" style="margin-bottom:10px"><h4>'+esc(T.fAdvantages)+'</h4><div style="display:flex;gap:6px;flex-wrap:wrap">'+adv+'</div></div>':'')+
     (kv.length?'<div class="sp-kv">'+kvHtml+'</div>':'')+
     '<div class="child-sec"><h4>'+esc(T.chStockTitle)+' ('+((s.stocks||[]).length)+') '+secBtn("stocks")+'</h4>'+
       '<div class="child-items">'+((s.stocks||[]).map(function(c){
@@ -1023,14 +1455,15 @@ function spDetailRowHTML(s){
     '<div class="child-sec"><h4>'+esc(T.qtQuotes)+' ('+((s.quotes||[]).length)+') '+
       (editable?'<button class="btn ghost sm" onclick="pickQuote(\''+s.id+'\')">'+esc(T.qtUpload)+'</button><button class="btn ghost sm" onclick="toggleQuoteLink(\''+s.id+'\')">'+esc(T.qtAddLink)+'</button>':'')+'</h4>'+
       '<div class="child-items">'+((s.quotes||[]).map(function(q){
-        return '<div class="child-item"><div class="txt">'+
-          '<a href="'+esc(q.url)+'" target="_blank" rel="noopener"><b>'+esc(q.name)+'</b>'+(q.link?' <small style="color:var(--accent)">'+esc(T.qtOpenLink)+'</small>':'')+'</a>'+
+        var link = q.path
+          ? '<a href="#" onclick="openQuote(event,\''+s.id+'\',\''+q.id+'\')"><b>'+esc(q.name)+'</b> <small style="color:var(--accent)">'+esc(T.qtOpen)+'</small></a>'
+          : '<a href="'+esc(q.url)+'" target="_blank" rel="noopener"><b>'+esc(q.name)+'</b>'+(q.link?' <small style="color:var(--accent)">'+esc(T.qtOpenLink)+'</small>':'')+'</a>';
+        return '<div class="child-item"><div class="txt">'+link+
           (q.size?' <small>'+fmtSize(q.size)+'</small>':'')+(q.at?' · <small>'+esc(q.at)+'</small>':'')+
           '</div>'+(editable?'<button class="btn danger sm" onclick="delQuote(\''+s.id+'\',\''+q.id+'\')">'+esc(T.chDel)+'</button>':'')+'</div>';
       }).join('')||'<div style="color:var(--muted);font-size:12px;padding:4px 0">'+esc(T.qtNoQuotes)+'</div>')+'</div>'+
       (editable?'<input type="file" id="qtFile_'+s.id+'" accept=".pdf,.xls,.xlsx,.csv,.doc,.docx,.jpg,.jpeg,.png" style="display:none" onchange="uploadQuote(\''+s.id+'\',this)"><div id="qtLinkRow_'+s.id+'" style="display:none;margin-top:6px;border:1px solid var(--border);border-radius:8px;padding:8px;background:rgba(255,255,255,.03)"><input id="qtLinkName_'+s.id+'" placeholder="'+esc(T.qtLinkName)+'" style="width:100%;margin-bottom:6px"><input id="qtLinkUrl_'+s.id+'" placeholder="'+esc(T.qtLinkUrl)+'" style="width:100%;margin-bottom:6px"><button class="btn sm" onclick="addQuoteLink(\''+s.id+'\')">'+esc(T.qtAddLink)+'</button></div><small style="color:var(--muted)">'+esc(T.qtSizeTip)+'</small>':'')+
-    '</div>'+
-  '</div></td></tr>';
+    '</div>';
 }
 function toggleSpDetail(id){
   SP_DETAIL_ID = SP_DETAIL_ID===id ? null : id;
@@ -1189,16 +1622,14 @@ function uploadQuote(spId, inp){
   if(!requireAdmin()) return;
   var f=inp.files[0]; if(!f) return;
   if(f.size>50*1024*1024){ toast(T.qtSizeLimit,false); inp.value=""; return; }
-  if(!CLOUD){ toast(T.qtCloudNeed,false); inp.value=""; return; }
+  if(!CLOUD || !CLOUD_SESSION){ toast(T.qtCloudNeed,false); inp.value=""; return; }
   var safeName=f.name.replace(/[\\\/:#?%\s]/g,"_");
-  var rawPath="quotes/"+spId+"-"+Date.now()+"-"+safeName;
-  var path=rawPath.split("/").map(function(seg){return encodeURIComponent(seg);}).join("/");
+  var path=spId+"-"+Date.now()+"-"+safeName;
   CLOUD.client.storage.from("quotes").upload(path, f, {upsert:false}).then(function(res){
     if(res.error){ toast(T.qtUploadFail+": "+res.error.message,false); return; }
-    var url=CLOUD.url+"/storage/v1/object/public/quotes/"+path;
     var s=DB.suppliers.find(function(x){return x.id===spId;}); if(!s) return;
     if(!Array.isArray(s.quotes)) s.quotes=[];
-    s.quotes.push({ id:uid(), name:f.name, url:url, size:f.size, at:new Date().toISOString().slice(0,16).replace("T"," ") });
+    s.quotes.push({ id:uid(), name:f.name, bucket:"quotes", path:path, size:f.size, at:new Date().toISOString().slice(0,16).replace("T"," ") });
     s.revision=(Number(s.revision)||0)+1;
     logAudit(T.auAdd, s.name+" · "+T.qtQuotes+" "+f.name);
     saveDB(); renderAll(); toast(T.qtUploaded,true);
@@ -1206,11 +1637,26 @@ function uploadQuote(spId, inp){
     toast(T.qtUploadFail+": "+e.message,false);
   });
 }
-function delQuote(spId, qid){
+async function openQuote(ev, spId, qid){
+  if(ev) ev.preventDefault();
+  var s=DB.suppliers.find(function(x){return x.id===spId;}); if(!s) return;
+  var q=(s.quotes||[]).find(function(x){return x.id===qid;}); if(!q) return;
+  if(!q.path){ if(q.url) window.open(q.url,"_blank","noopener"); return; }
+  if(!CLOUD || !CLOUD_SESSION){ toast(T.caNoAuth,false); return; }
+  try{
+    var res=await withTimeout(CLOUD.client.storage.from(q.bucket||"quotes").createSignedUrl(q.path,3600),12000);
+    if(res.error) throw new Error(res.error.message);
+    window.open(res.data.signedUrl,"_blank","noopener");
+  }catch(e){ toast(T.qtUploadFail+": "+e.message,false); }
+}
+async function delQuote(spId, qid){
   if(!requireAdmin()) return;
   if(!confirm(T.confirmDelete)) return;
   var s=DB.suppliers.find(function(x){return x.id===spId;}); if(!s) return;
   var q=(s.quotes||[]).find(function(x){return x.id===qid;});
+  if(q && q.path && CLOUD && CLOUD_SESSION){
+    try{ await CLOUD.client.storage.from(q.bucket||"quotes").remove([q.path]); }catch(e){}
+  }
   s.quotes=(s.quotes||[]).filter(function(x){return x.id!==qid;});
   s.revision=(Number(s.revision)||0)+1;
   logAudit(T.auDel, s.name+" · "+T.qtQuotes+" "+((q&&q.name)||""));
@@ -1421,9 +1867,11 @@ function downloadFile(name,content,mime){
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400);
 }
 function exportBackup(){
-  var data=JSON.stringify({ _v:2, _t:Date.now(), settings:DB.settings, suppliers:DB.suppliers, products:DB.products, audit:DB.audit||[] },null,2);
+  var settings=JSON.parse(JSON.stringify(DB.settings||{}));
+  delete settings.adminPwd;
+  var data=JSON.stringify({ _v:3, _t:Date.now(), settings:settings, suppliers:DB.suppliers, products:DB.products, audit:DB.audit||[] },null,2);
   downloadFile("factory-db-backup-"+new Date().toISOString().slice(0,10)+".json",data,"application/json");
-  localStorage.setItem("fdb_last_backup",new Date().toLocaleDateString("zh-CN"));
+  localStorage.setItem("fdb_last_backup",new Date().toLocaleDateString(LANG==="zh"?"zh-CN":"en-US"));
   renderOverview(); toast(T.bkExported,true);
 }
 function importBackup(file){
@@ -1433,7 +1881,8 @@ function importBackup(file){
       var d=JSON.parse(reader.result);
       if(!d||!Array.isArray(d.suppliers)||!Array.isArray(d.products)) throw 0;
       d=normalizeDB(d);
-      if(d.settings) DB.settings=d.settings;
+      var keepPwd=DB.settings.adminPwd;
+      if(d.settings){ DB.settings=d.settings; DB.settings.adminPwd=keepPwd; }
       DB.suppliers=d.suppliers; DB.products=d.products; DB.audit=d.audit||[];
       logAudit(T.auImport, file.name);
       saveDB(); refreshCats(); renderAll(); toast(T.bkImported,true);
@@ -1452,15 +1901,53 @@ function exportCsv(){
 }
 
 /* ---------- 导航 ---------- */
-function switchView(name){
+var VALID_VIEWS = ["overview","suppliers","products","quote","backup"];
+function currentViewFromHash(){
+  var h=(location.hash||"").replace(/^#\/?/,"");
+  return VALID_VIEWS.indexOf(h)>=0 ? h : "overview";
+}
+function fillQtCat(){
+  var sel=$("qtCat"), cur=sel.value;
+  sel.innerHTML='<option value="" data-i18n="allCats">'+esc(T.allCats)+'</option>'+CATS.map(function(c){
+    return '<option'+(c===cur?' selected':'')+'>'+esc(c)+'</option>';
+  }).join("");
+}
+function switchView(name, options){
+  options = options || {};
+  if(VALID_VIEWS.indexOf(name)<0) name="overview";
   document.querySelectorAll(".view").forEach(function(v){v.classList.remove("active");});
   $("view-"+name).classList.add("active");
   document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("active",b.getAttribute("data-view")===name);});
+  if(!options.skipHistory){
+    var target="#"+name;
+    if(location.hash!==target){
+      try{ history.pushState(null,"",target); }catch(e){ location.hash=name; }
+    }
+  }
   renderAll();
 }
 function renderAll(){
   refreshCats();
+  fillQtCat();
   renderOverview(); renderSpHead(); renderSuppliers(); renderPdHead(); renderCatFilter(); renderProducts(); renderQuoteList(); renderAudit();
+  renderCloudUI();
+  updateEditToggleUI();
+}
+
+/* ---------- 管理模式按钮 ---------- */
+function updateEditToggleUI(){
+  var btn=$("editToggle"); if(!btn) return;
+  btn.classList.toggle("on",ADMIN);
+  var label=btn.querySelector("span[data-i18n]");
+  if(label) label.textContent=T.editMode;
+}
+function openLocalAdminModal(){
+  $("amPwd").value="";
+  $("amHint").style.color="var(--muted)";
+  $("amHint").textContent=T.amLocalHint;
+  $("amHint").style.display="";
+  $("modalAdmin").classList.add("open");
+  setTimeout(function(){ $("amPwd").focus(); },60);
 }
 
 /* ---------- 事件绑定 ---------- */
@@ -1474,17 +1961,64 @@ function bind(){
     T=I18N[LANG]; applyI18n(); renderAll();
   });
   $("editToggle").addEventListener("click",function(){
-    if(ADMIN){ ADMIN=false; $("editToggle").classList.remove("on"); $("editToggle").querySelector("span[data-i18n]").textContent=T.editMode; $("amPwd").value=""; renderAll(); toast(T.amExited,true); }
-    else { $("modalAdmin").classList.add("open"); setTimeout(function(){ $("amPwd").focus(); },60); }
+    if(ADMIN){
+      if(CLOUD && CLOUD_SESSION){
+        if(!confirm(T.caSignOutConfirm)) return;
+        toast(T.caLoggedOut,true);
+        cloudSignOutNow();
+      } else {
+        ADMIN=false;
+        $("amPwd").value="";
+        updateEditToggleUI();
+        renderAll();
+        toast(T.amExited,true);
+      }
+      return;
+    }
+    if(CLOUD){
+      if(CLOUD_SESSION){
+        ADMIN=true;
+        updateEditToggleUI();
+        renderAll();
+        toast(T.amEntered,true);
+      } else {
+        openCloudLogin();
+      }
+    } else {
+      openLocalAdminModal();
+    }
   });
   $("amEnter").addEventListener("click",function(){
     if($("amPwd").value===DB.settings.adminPwd){
-      ADMIN=true; $("editToggle").classList.add("on"); $("editToggle").querySelector("span[data-i18n]").textContent=T.editMode; $("modalAdmin").classList.remove("open"); renderAll(); toast(T.amEntered,true);
-    } else { $("amHint").style.display=""; }
+      ADMIN=true; $("modalAdmin").classList.remove("open"); updateEditToggleUI(); renderAll(); toast(T.amEntered,true);
+    } else {
+      $("amHint").style.color="var(--danger)";
+      $("amHint").textContent=T.amHint;
+      $("amHint").style.display="";
+    }
   });
   $("amCancel").addEventListener("click",function(){ $("modalAdmin").classList.remove("open"); $("amHint").style.display="none"; });
   $("modalAdmin").addEventListener("click",function(e){ if(e.target===this){ this.classList.remove("open"); } });
   $("amPwd").addEventListener("keydown",function(e){ if(e.key==="Enter") $("amEnter").click(); });
+
+  // 云端登录模态
+  $("caCancel").addEventListener("click",function(){ $("modalCloudAuth").classList.remove("open"); });
+  $("modalCloudAuth").addEventListener("click",function(e){ if(e.target===this) this.classList.remove("open"); });
+  $("caEnter").addEventListener("click",submitCloudLogin);
+  $("caPwd").addEventListener("keydown",function(e){ if(e.key==="Enter") $("caEnter").click(); });
+  $("gateLogin").addEventListener("click",openCloudLogin);
+
+  // 状态栏操作
+  $("statusActions").addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-status-action]"):null;
+    if(!b) return;
+    var a=b.getAttribute("data-status-action");
+    if(a==="backup" || a==="resolve"){ switchView("backup"); }
+    else if(a==="config"){ switchView("backup"); setTimeout(function(){ if($("cloudUrl")) $("cloudUrl").focus(); },120); }
+    else if(a==="retry"){ cloudRefresh(false); }
+    else if(a==="login"){ openCloudLogin(); }
+    else if(a==="push"){ cloudUploadLocal(); }
+  });
 
   // 供应商模态
   $("spModalCancel").addEventListener("click",function(){ $("modalSp").classList.remove("open"); });
@@ -1535,56 +2069,84 @@ function bind(){
   $("bkImportFile").addEventListener("change",function(){ if(this.files[0]) importBackup(this.files[0]); this.value=""; });
   $("bkCsv").addEventListener("click",exportCsv);
 
-  // 云端
+  // 云端配置与同步
   $("cloudSave").addEventListener("click",async function(){
-    var url=$("cloudUrl").value.trim(), key=$("cloudKey").value.trim();
+    var url=$("cloudUrl").value.trim().replace(/\/+$/,""), key=$("cloudKey").value.trim();
     if(!url||!key){ toast(T.cloudNeed,false); return; }
-    $("cloudSave").disabled=true; $("cloudSave").textContent=T.cloudConnecting;
+    if(!/^https:\/\//i.test(url)){ toast(T.cloudErrConfig+": https://",false); return; }
+    var btn=$("cloudSave");
+    btn.disabled=true; btn.textContent=T.cloudConnecting;
     try{
       await cloudTestConnection(url,key);
       saveCloudConfig({url:url,key:key});
-      initCloud();
-      await cloudPushAll();
-      updateCloudUI(true);
-      toast(T.cloudConnected,true);
+      CLOUD_DETAIL="";
+      ADMIN=false;
+      if(!initCloud()) throw new Error(T.cloudErrConfig);
+      await restoreCloudSession();
+      renderAll();
+      toast(CLOUD_STATUS==="online" ? T.cloudConnected : T.cloudConfigSaved,true);
     }catch(e){
-      toast(T.cloudTestFail+": "+e.message,false);
+      toast(T.cloudTestFail+": "+cloudErrText(e),false);
     }
-    $("cloudSave").disabled=false; $("cloudSave").textContent=T.cloudConnect;
+    btn.disabled=false; btn.textContent=T.cloudSave;
   });
   $("cloudTest").addEventListener("click",async function(){
-    var url=$("cloudUrl").value.trim(), key=$("cloudKey").value.trim();
+    var url=$("cloudUrl").value.trim().replace(/\/+$/,""), key=$("cloudKey").value.trim();
     if(!url||!key){ toast(T.cloudNeed,false); return; }
-    $("cloudTest").disabled=true; $("cloudTest").textContent=T.cloudConnecting;
+    var btn=$("cloudTest");
+    btn.disabled=true; btn.textContent=T.cloudConnecting;
     try{
       await cloudTestConnection(url,key);
       toast(T.cloudTestOk,true);
     }catch(e){
-      toast(T.cloudTestFail+": "+e.message,false);
+      toast(T.cloudTestFail+": "+cloudErrText(e),false);
     }
-    $("cloudTest").disabled=false; $("cloudTest").textContent=T.cloudTest;
+    btn.disabled=false; btn.textContent=T.cloudTest;
   });
-  $("cloudReset").addEventListener("click",function(){
+  $("cloudReset").addEventListener("click",async function(){
+    if(!confirm(T.cloudResetConfirm)) return;
+    if(CLOUD && CLOUD_SESSION){ try{ await withTimeout(CLOUD.client.auth.signOut(),5000); }catch(e){} }
     saveCloudConfig(null);
-    CLOUD=null;
-    updateCloudUI(false);
+    CLOUD=null; CLOUD_SESSION=null; CLOUD_BASE_REV=0; CLOUD_DIRTY=false; CLOUD_LAST_SYNC=""; CLOUD_CACHE_FROM_CLOUD=false; CLOUD_DETAIL="";
+    saveCloudMeta();
+    ADMIN=false;
+    updateEditToggleUI();
+    updateAuthGate();
+    setCloudStatus("local");
+    renderAll();
     toast(T.cloudResetOk,true);
   });
+  $("cloudLogin").addEventListener("click",openCloudLogin);
+  $("cloudRefresh").addEventListener("click",function(){ cloudRefresh(true); });
+  $("cloudPush").addEventListener("click",function(){ cloudUploadLocal(); });
+  $("cloudSignOut").addEventListener("click",function(){
+    if(!CLOUD || !CLOUD_SESSION) return;
+    if(!confirm(T.caSignOutConfirm)) return;
+    toast(T.caLoggedOut,true);
+    cloudSignOutNow();
+  });
+}
 
-  // 报价单分类下拉
-  var fillQtCat=function(){
-    var html='<option value="" data-i18n="allCats">'+esc(T.allCats)+'</option>'+CATS.map(function(c){return '<option>'+esc(c)+'</option>';}).join("");
-    $("qtCat").innerHTML=html;
-  };
-  // 在 renderAll 里刷新 qtCat —— 追加
-  var _renderAll=renderAll;
-  renderAll=function(){
-    refreshCats();
-    fillQtCat();
-    renderOverview(); renderSpHead(); renderSuppliers(); renderPdHead(); renderCatFilter(); renderProducts(); renderQuoteList();
-  };
-  // 重新绑定首轮
-  switchView("overview");
+async function submitCloudLogin(){
+  var email=$("caEmail").value.trim(), pwd=$("caPwd").value;
+  if(!email || !pwd){ $("caHint").textContent=T.caBadLogin; $("caHint").style.display=""; return; }
+  var btn=$("caEnter");
+  btn.disabled=true; btn.textContent=T.cloudConnecting; $("caHint").style.display="none";
+  try{
+    await cloudSignIn(email,pwd);
+    ADMIN=true;
+    $("modalCloudAuth").classList.remove("open");
+    $("caPwd").value="";
+    updateEditToggleUI();
+    updateAuthGate();
+    renderAll();
+    toast(T.caEnteredEdit,true);
+  }catch(e){
+    var msg=String((e&&e.message)||e||"");
+    $("caHint").textContent=/Invalid login/i.test(msg) ? T.caBadLogin : cloudErrText(e);
+    $("caHint").style.display="";
+  }
+  btn.disabled=false; btn.textContent=T.caEnter;
 }
 
 /* ---------- 启动 ---------- */
@@ -1599,34 +2161,26 @@ document.addEventListener("DOMContentLoaded",function(){
       setTimeout(function(){ if(splash.parentNode) splash.parentNode.removeChild(splash); },3050);
     }
   }
+  loadCloudMeta();
   applyI18n();
-  updateCloudUI(initCloud());
   bind();
-  // 云端模式：拉取云端数据覆盖本地缓存
-  if(CLOUD){
-    cloudPull().then(function(data){
-      if(data){
-        var cloudSp = (data.suppliers||[]).map(spFromCloudRow);
-        var localSp = DB.suppliers||[];
-        var merged = [];
-        localSp.forEach(function(l){
-          var c = cloudSp.find(function(x){return x.id===l.id;});
-          if(c && (Number(c.revision)||0) > (Number(l.revision)||0)){ merged.push(c); }
-          else { merged.push(l); }
-        });
-        cloudSp.forEach(function(c){
-          if(!merged.find(function(x){return x.id===c.id;})) merged.push(c);
-        });
-        DB.suppliers = merged;
-        DB.products = data.products||DB.products;
-        localStorage.setItem(DB_KEY, JSON.stringify(DB));
-        renderAll();
-        toast(T.cloudConnected,true);
-      }
-    }).catch(function(e){
-      toast(T.cloudLoadFail+": "+e.message,false);
-    });
+  var configured=loadCloudConfig();
+  var started=initCloud();
+  updateAuthGate();
+  switchView(currentViewFromHash(),{skipHistory:true});
+  if(started){
+    restoreCloudSession();
+  } else if(configured){
+    setCloudStatus("offline",T.cloudErrNetwork);
+  } else {
+    setCloudStatus("local");
   }
+  window.addEventListener("popstate",function(){
+    switchView(currentViewFromHash(),{skipHistory:true});
+  });
+  window.addEventListener("online",function(){
+    if(CLOUD && CLOUD_STATUS==="offline") cloudRefresh(false);
+  });
 });
 </script>
 </body>
